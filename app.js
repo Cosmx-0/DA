@@ -21,226 +21,207 @@
    ============================================================ */
 
 const CONFIG = {
-  /** 
-   * 🔌 DATABASE PROVIDER
-   * Set to 'supabase' or 'firebase' when you're ready to go live.
-   * While 'local', all data is served from DUMMY_DATA below.
+  /**
+   * DATABASE PROVIDER
+   * Hybrid Architecture:
+   * - Static catalog (6,002+ UI components in data/*.js) served via Cloudflare Pages Edge CDN
+   * - Dynamic data (Auth, Profiles, Community Uploads, Likes, Views, Comments, Favorites) synced via Supabase PostgreSQL + RLS
    */
-  DB_PROVIDER: 'local', // 'local' | 'supabase' | 'firebase'
+  DB_PROVIDER: 'supabase-hybrid', // 'supabase-hybrid' | 'local'
 
-  /** Supabase credentials — replace with yours */
+  /** Supabase credentials — connected to live Supabase project */
   SUPABASE: {
-    URL: 'https://YOUR_PROJECT_ID.supabase.co',
-    ANON_KEY: 'YOUR_SUPABASE_ANON_KEY',
-  },
-
-  /** Firebase credentials — replace with yours */
-  FIREBASE: {
-    apiKey: "AIzaSyAq5F5yX27FPNlsE9yDNTxbRxCWfVPENtM",
-    authDomain: "haaaa-c869e.firebaseapp.com",
-    databaseURL: "https://haaaa-c869e-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "haaaa-c869e",
-    storageBucket: "haaaa-c869e.firebasestorage.app",
-    messagingSenderId: "704016186149",
-    appId: "1:704016186149:web:02760a62fe1b1748e778cc"
+    URL: (window.UIFORGE_SUPABASE_CONFIG && window.UIFORGE_SUPABASE_CONFIG.URL) || 'https://unseqihsxbyzxrqryxxe.supabase.co',
+    ANON_KEY: (window.UIFORGE_SUPABASE_CONFIG && window.UIFORGE_SUPABASE_CONFIG.ANON_KEY) || 'sb_publishable_rFWFtU6larHuzdfwdlvvQw_XQXKxL__',
   },
 
   /** Pagination */
   PAGE_SIZE: 12,
 
   /** Simulated network delay for local mode (ms) */
-  FAKE_DELAY: 150,
+  FAKE_DELAY: 120,
 };
 
 /* ============================================================
-   2. DATABASE SERVICE LAYER
-   ============================================================
-   These async functions abstract over the DB provider.
-   To connect a real backend:
-     1. Set CONFIG.DB_PROVIDER = 'supabase' (or 'firebase')
-     2. Install the SDK: npm i @supabase/supabase-js  (or firebase)
-     3. The implementations below will handle the rest.
+   2. DATABASE SERVICE LAYER (Supabase PostgreSQL + Hybrid CDN)
    ============================================================ */
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function isValidUuid(val) {
+  return typeof val === 'string' && UUID_REGEX.test(val.trim());
+}
+
+function isSupabaseConfigured() {
+  const url = String(CONFIG.SUPABASE?.URL || '').trim();
+  const key = String(CONFIG.SUPABASE?.ANON_KEY || '').trim();
+  return (
+    CONFIG.DB_PROVIDER !== 'local' &&
+    /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) &&
+    !url.includes('YOUR_PROJECT_ID') &&
+    key.length > 20 &&
+    !key.includes('YOUR_SUPABASE_ANON_KEY')
+  );
+}
+
 /**
- * Lazy-initialised Supabase client singleton.
- * Only created when CONFIG.DB_PROVIDER === 'supabase'.
+ * Lazy-initialised Supabase v2 client singleton.
+ * Returns null cleanly when placeholder credentials are present (offline/local fallback).
  */
 let _supabaseClient = null;
 function getSupabaseClient() {
   if (_supabaseClient) return _supabaseClient;
-  // Uncomment when supabase-js is available:
-  // const { createClient } = supabase;
-  // _supabaseClient = createClient(CONFIG.SUPABASE.URL, CONFIG.SUPABASE.ANON_KEY);
-  console.warn('[UIForge] Supabase SDK not loaded. Using local mode.');
-  return null;
-}
-
-/**
- * Lazy-initialised Firebase Firestore reference.
- * Only created when CONFIG.DB_PROVIDER === 'firebase'.
- */
-let _firestoreDB = null;
-function getFirestoreDB() {
-  if (_firestoreDB) return _firestoreDB;
-  if (typeof firebase !== 'undefined' && typeof firebase.firestore === 'function') {
+  if (!isSupabaseConfigured()) return null;
+  if (typeof window.supabase !== 'undefined' && typeof window.supabase.createClient === 'function') {
     try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(CONFIG.FIREBASE);
-      }
-      _firestoreDB = firebase.firestore();
-      return _firestoreDB;
+      _supabaseClient = window.supabase.createClient(CONFIG.SUPABASE.URL, CONFIG.SUPABASE.ANON_KEY, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+        },
+      });
+      return _supabaseClient;
     } catch (e) {
-      console.warn('[UIForge] Firestore init error:', e);
+      console.warn('[UIForge] Supabase init error:', e);
     }
   }
   return null;
 }
 
-let _realtimeDB = null;
-function getRealtimeDB() {
-  if (_realtimeDB) return _realtimeDB;
-  if (typeof firebase !== 'undefined' && typeof firebase.database === 'function') {
-    try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(CONFIG.FIREBASE);
-      }
-      _realtimeDB = firebase.database();
-      return _realtimeDB;
-    } catch (e) {
-      console.warn('[UIForge] Realtime Database init error:', e);
-    }
-  }
-  return null;
-}
-
-/** Save component to Firebase so EVERYONE in the community can see it */
-async function saveComponentToCloud(component) {
-  const payload = {
-    id: component.id,
-    title: component.title || 'Untitled',
-    html: component.html || '',
-    css: component.css || '',
-    author: component.author || 'Anonymous',
-    authorEmail: component.authorEmail || '',
-    userId: component.userId || '',
-    category: component.category || 'Other',
-    likes: component.likes || 0,
-    views: component.views || 0,
-    createdAt: component.createdAt || new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+/** Normalize Supabase Auth user object into UIForge user shape */
+function normalizeSupabaseUser(sbUser) {
+  if (!sbUser) return null;
+  const meta = sbUser.user_metadata || {};
+  const email = sbUser.email || '';
+  const displayName =
+    meta.full_name ||
+    meta.name ||
+    meta.user_name ||
+    meta.preferred_username ||
+    (email ? email.split('@')[0] : 'Creator');
+  return {
+    uid: sbUser.id,
+    id: sbUser.id,
+    displayName,
+    email,
+    photoURL: meta.avatar_url || meta.picture || '',
+    provider: sbUser.app_metadata?.provider || 'oauth',
   };
+}
 
-  // 1. Try Firestore
-  const db = getFirestoreDB();
-  if (db) {
-    try {
-      await db.collection('components').doc(component.id).set(payload);
-      console.log('[UIForge] Uploaded to Firestore:', component.id);
-    } catch (e) {
-      console.warn('[UIForge] Firestore write failed:', e);
-    }
+/** Map UIForge component object -> Supabase `components` table row */
+function toSupabaseComponentRow(component) {
+  const row = {
+    id: String(component.id),
+    title: String(component.title || 'Untitled').slice(0, 120),
+    category: String(component.category || 'Other').slice(0, 60),
+    html: String(component.html || ''),
+    css: String(component.css || ''),
+    author: String(component.author || 'Anonymous').slice(0, 80),
+    author_email: String(component.authorEmail || '').slice(0, 160),
+    status: ['approved', 'in-review', 'rejected'].includes(component.status) ? component.status : 'approved',
+    rejection_reasons: Array.isArray(component.rejectionReasons) ? component.rejectionReasons : [],
+    likes: Math.max(0, Number(component.likes) || 0),
+    views: Math.max(0, Number(component.views) || 0),
+    created_at: component.createdAt || new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+  if (isValidUuid(component.userId)) {
+    row.user_id = component.userId;
   }
+  return row;
+}
 
-  // 2. Try Realtime Database (as fallback or mirror)
-  const rtdb = getRealtimeDB();
-  if (rtdb) {
-    try {
-      await rtdb.ref('components/' + component.id).set(payload);
-      console.log('[UIForge] Uploaded to Realtime Database:', component.id);
-    } catch (e) {
-      const msg = e ? (e.message || String(e)) : '';
-      if (!msg.includes('permission_denied') && !msg.includes('PERMISSION_DENIED')) {
-        console.warn('[UIForge] Realtime DB write failed:', e);
-      }
+/** Map Supabase `components` table row -> UIForge component object */
+function fromSupabaseComponentRow(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    title: row.title || 'Untitled',
+    category: row.category || 'Other',
+    html: row.html || '',
+    css: row.css || '',
+    author: row.author || 'Anonymous',
+    authorEmail: row.author_email || '',
+    userId: row.user_id || '',
+    isUserUpload: true,
+    status: row.status || 'approved',
+    rejectionReasons: Array.isArray(row.rejection_reasons) ? row.rejection_reasons : [],
+    likes: Number(row.likes) || 0,
+    views: Number(row.views) || 0,
+    liked: false,
+    createdAt: row.created_at || new Date().toISOString(),
+    updatedAt: row.updated_at || row.created_at || new Date().toISOString(),
+  };
+}
+
+/** Save component to Supabase PostgreSQL so everyone in the community can see it */
+async function saveComponentToCloud(component) {
+  const sb = getSupabaseClient();
+  if (!sb) return;
+  try {
+    const { data: sessionData } = await sb.auth.getSession();
+    const authUser = sessionData?.session?.user;
+    if (!authUser) return; // RLS enforces auth.uid() = user_id on cloud writes
+    const row = toSupabaseComponentRow({ ...component, userId: authUser.id });
+    const { error } = await sb.from('components').upsert(row, { onConflict: 'id' });
+    if (error) {
+      console.warn('[UIForge] Supabase component save failed:', error.message);
     }
+  } catch (e) {
+    console.warn('[UIForge] Supabase save error:', e);
   }
 }
 
-/** Delete component from cloud */
+/** Delete component from Supabase PostgreSQL */
 async function deleteComponentFromCloud(id) {
-  const db = getFirestoreDB();
-  if (db) {
-    try {
-      await db.collection('components').doc(id).delete();
-      console.log('[UIForge] Deleted from Firestore:', id);
-    } catch (e) {
-      console.warn('[UIForge] Firestore delete failed:', e);
+  const sb = getSupabaseClient();
+  if (!sb) return;
+  try {
+    const { error } = await sb.from('components').delete().eq('id', id);
+    if (error) {
+      console.warn('[UIForge] Supabase delete failed:', error.message);
     }
-  }
-  const rtdb = getRealtimeDB();
-  if (rtdb) {
-    try {
-      await rtdb.ref('components/' + id).remove();
-      console.log('[UIForge] Deleted from Realtime DB:', id);
-    } catch (e) {
-      const msg = e ? (e.message || String(e)) : '';
-      if (!msg.includes('permission_denied') && !msg.includes('PERMISSION_DENIED')) {
-        console.warn('[UIForge] Realtime DB delete failed:', e);
-      }
-    }
+  } catch (e) {
+    console.warn('[UIForge] Supabase delete error:', e);
   }
 }
 
-/** Sync all community uploads from Firebase on load */
+/** Sync all approved community uploads from Supabase on load */
 async function syncCommunityUploads() {
-  const db = getFirestoreDB();
-  const rtdb = getRealtimeDB();
-  if (!db && !rtdb) return;
+  const sb = getSupabaseClient();
+  if (!sb) return;
 
-  const cloudComps = [];
+  try {
+    const { data, error } = await sb
+      .from('components')
+      .select('*')
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false })
+      .limit(500);
 
-  if (db) {
-    try {
-      const snap = await db.collection('components').get();
-      if (snap && !snap.empty) {
-        snap.forEach((doc) => {
-          cloudComps.push({ id: doc.id, ...doc.data() });
-        });
-      }
-    } catch (e) {
-      if (e?.code !== 'permission-denied') {
-        console.warn('[UIForge] Could not fetch from Firestore:', e);
-      }
+    if (error) {
+      console.warn('[UIForge] Could not fetch community components from Supabase:', error.message);
+      return;
     }
-  }
 
-  if (!cloudComps.length) {
-    const rtdb = getRealtimeDB();
-    if (rtdb) {
-      try {
-        const snap = await rtdb.ref('components').once('value');
-        if (snap && snap.exists()) {
-          const val = snap.val();
-          Object.keys(val).forEach((k) => {
-            cloudComps.push({ id: k, ...val[k] });
-          });
-        }
-      } catch (e) {
-        console.warn('[UIForge] Could not fetch from Realtime DB:', e);
+    const cloudComps = (data || []).map(fromSupabaseComponentRow).filter(Boolean);
+    if (cloudComps.length > 0) {
+      const deletedIds = getDeletedComponentIds();
+      const filteredCloudComps = cloudComps.filter((c) => !deletedIds.has(c.id));
+      saveStoredCommunityUploads(filteredCloudComps);
+      rebuildLocalComponents();
+
+      if (typeof loadComponents === 'function' && STATE.page === 1) {
+        loadComponents(true);
+      }
+      if (typeof updateProfileStats === 'function') {
+        updateProfileStats();
       }
     }
-  }
-
-  if (cloudComps.length > 0) {
-    const deletedIds = getDeletedComponentIds();
-    const filteredCloudComps = cloudComps.filter((c) => !deletedIds.has(c.id));
-    console.log('[UIForge] Successfully fetched ' + filteredCloudComps.length + ' community components from Firebase!');
-    filteredCloudComps.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-
-    // Cache community uploads separately from user's personal uploads
-    saveStoredCommunityUploads(filteredCloudComps);
-
-    // Rebuild local component list combining user uploads, community uploads, and seeds
-    rebuildLocalComponents();
-
-    // Re-render feed cleanly without duplicating cards
-    if (typeof loadComponents === 'function' && STATE.page === 1) {
-      loadComponents(true);
-    }
-    if (typeof updateProfileStats === 'function') {
-      updateProfileStats();
-    }
+  } catch (e) {
+    console.warn('[UIForge] Supabase community sync error:', e);
   }
 }
 
@@ -595,46 +576,7 @@ async function fetchComponents({
   page = 1,
   pageSize = CONFIG.PAGE_SIZE,
 } = {}) {
-  if (CONFIG.DB_PROVIDER === 'supabase') {
-    const sb = getSupabaseClient();
-    if (sb) {
-      let query = sb.from('components').select('*', { count: 'exact' });
-      if (category !== 'All') query = query.eq('category', category);
-      if (search) query = query.ilike('title', `%${search}%`);
-      if (sort === 'popular') query = query.order('likes', { ascending: false });
-      else if (sort === 'trending') query = query.order('views', { ascending: false });
-      else query = query.order('created_at', { ascending: false });
-      const from = (page - 1) * pageSize;
-      query = query.range(from, from + pageSize - 1);
-      const { data, error, count } = await query;
-      if (error) throw error;
-      return { data: data ?? [], total: count ?? 0 };
-    }
-  }
-
-  if (CONFIG.DB_PROVIDER === 'firebase') {
-    const db = getFirestoreDB();
-    if (db) {
-      let ref = db.collection('components');
-      if (category !== 'All') ref = ref.where('category', '==', category);
-      if (sort === 'popular') ref = ref.orderBy('likes', 'desc');
-      else if (sort === 'trending') ref = ref.orderBy('views', 'desc');
-      else ref = ref.orderBy('createdAt', 'desc');
-      const snapshot = await ref.get();
-      let docs = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      if (search) {
-        const q = search.toLowerCase();
-        docs = docs.filter(
-          (d) => d.title.toLowerCase().includes(q) || d.author.toLowerCase().includes(q)
-        );
-      }
-      const total = docs.length;
-      const data = docs.slice((page - 1) * pageSize, page * pageSize);
-      return { data, total };
-    }
-  }
-
-  // ---- LOCAL FALLBACK WITH CATEGORY LAZY-LOADING ----
+  // ---- HYBRID POOL: Supabase Community Uploads + Local Uploads + 6,002 Static CDN Components ----
   await delay(CONFIG.FAKE_DELAY);
   let items = [];
 
@@ -773,25 +715,6 @@ async function fetchComponents({
  * @returns {Promise<Component|null>}
  */
 async function fetchComponentById(id) {
-  if (CONFIG.DB_PROVIDER === 'supabase') {
-    const sb = getSupabaseClient();
-    if (sb) {
-      const { data, error } = await sb.from('components').select('*').eq('id', id).single();
-      if (error) return null;
-      return data;
-    }
-  }
-
-  if (CONFIG.DB_PROVIDER === 'firebase') {
-    const db = getFirestoreDB();
-    if (db) {
-      const doc = await db.collection('components').doc(id).get();
-      return doc.exists ? { id: doc.id, ...doc.data() } : null;
-    }
-  }
-
-  // LOCAL FALLBACK
-  await delay(50);
   let found = _localComponents.find((c) => c.id === id);
   if (!found && window.UIVERSE_DATA) {
     for (const catList of Object.values(window.UIVERSE_DATA)) {
@@ -799,7 +722,17 @@ async function fetchComponentById(id) {
       if (found) break;
     }
   }
-  return found ?? null;
+  if (found) return found;
+
+  const sb = getSupabaseClient();
+  if (sb) {
+    try {
+      const { data, error } = await sb.from('components').select('*').eq('id', id).maybeSingle();
+      if (!error && data) return fromSupabaseComponentRow(data);
+    } catch (e) {}
+  }
+
+  return null;
 }
 
 /**
@@ -895,11 +828,11 @@ function evaluateComponentSecurity(html = '', css = '') {
  * @returns {Promise<Component>} The created component record
  */
 async function uploadComponent({ title, html, css, author = 'Anonymous', category = 'Other' }) {
-  const currentUser = STATE.currentUser || (typeof firebase !== 'undefined' && firebase.auth ? firebase.auth().currentUser : null);
+  const currentUser = STATE.currentUser || null;
   const defaultName = (currentUser && currentUser.email) ? currentUser.email.split('@')[0] : (author.trim() || 'Anonymous');
   const authorName = (currentUser && currentUser.displayName) ? currentUser.displayName : defaultName;
   const authorEmail = (currentUser && currentUser.email) ? currentUser.email : '';
-  const userId = currentUser ? currentUser.uid : ('guest-' + Date.now());
+  const userId = currentUser ? (currentUser.uid || currentUser.id) : ('guest-' + Date.now());
 
   // Run Automated Security & Quality Validation Engine
   const security = evaluateComponentSecurity(html, css);
@@ -923,34 +856,11 @@ async function uploadComponent({ title, html, css, author = 'Anonymous', categor
     createdAt: new Date().toISOString(),
   };
 
-  // Only approved components are published to public collections
+  // Only approved components are published to public feed & Supabase community table
   if (security.passed) {
-    if (CONFIG.DB_PROVIDER === 'supabase') {
-      const sb = getSupabaseClient();
-      if (sb) {
-        const { data, error } = await sb.from('components').insert([newComponent]).select().single();
-        if (error) throw error;
-        saveUserUploadLocally(data);
-        return data;
-      }
-    }
-
-    if (CONFIG.DB_PROVIDER === 'firebase') {
-      const db = getFirestoreDB();
-      if (db) {
-        const ref = await db.collection('components').add({
-          ...newComponent,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-        });
-        const created = { ...newComponent, id: ref.id };
-        saveUserUploadLocally(created);
-        return created;
-      }
-    }
-
     _localComponents.unshift(newComponent);
     saveComponentToCloud(newComponent).catch((err) => {
-      console.warn('[UIForge] Cloud upload failed, saved locally:', err);
+      console.warn('[UIForge] Supabase cloud upload failed, saved locally:', err);
     });
   }
 
@@ -959,28 +869,20 @@ async function uploadComponent({ title, html, css, author = 'Anonymous', categor
   return newComponent;
 }
 
-/** Save editable component code using the currently configured data provider. */
+/** Save editable component code locally and sync to Supabase if owner. */
 async function updateComponentCode(id, { html, css }) {
-  if (CONFIG.DB_PROVIDER === 'supabase') {
-    const sb = getSupabaseClient();
-    if (sb) {
-      const { error } = await sb.from('components').update({ html, css }).eq('id', id);
-      if (error) throw error;
-      return;
-    }
-  }
-
-  if (CONFIG.DB_PROVIDER === 'firebase') {
-    const db = getFirestoreDB();
-    if (db) {
-      await db.collection('components').doc(id).update({ html, css });
-      return;
-    }
-  }
-
   const edits = getStoredCodeEdits();
   edits[id] = { html, css };
-  localStorage.setItem(CODE_EDIT_STORAGE_KEY, JSON.stringify(edits));
+  try {
+    localStorage.setItem(CODE_EDIT_STORAGE_KEY, JSON.stringify(edits));
+  } catch (e) {}
+
+  const sb = getSupabaseClient();
+  if (sb && STATE.currentUser) {
+    try {
+      await sb.from('components').update({ html, css, updated_at: new Date().toISOString() }).eq('id', id);
+    } catch (e) {}
+  }
 }
 
 /**
@@ -1018,25 +920,8 @@ async function updateComponentDetails(id, { title, category, html, css }) {
   saveUserUploadLocally(component);
 
   if (security.passed) {
-    // If approved, sync to cloud and keep in public feed
+    // If approved, sync to Supabase cloud and keep in public feed
     saveComponentToCloud(component).catch(() => { });
-    if (CONFIG.DB_PROVIDER === 'firebase') {
-      const db = getFirestoreDB();
-      if (db) {
-        try {
-          await db.collection('components').doc(id).update({
-            title: component.title,
-            category: component.category,
-            html: component.html,
-            css: component.css,
-            status: 'approved',
-            rejectionReasons: []
-          });
-        } catch (err) {
-          console.warn('[UIForge] Could not update Firestore:', err);
-        }
-      }
-    }
   } else {
     // If rejected, immediately quarantine: remove from public feed and cloud
     STATE.components = STATE.components.filter(c => c.id !== id);
@@ -1096,9 +981,9 @@ async function deleteComponent(id) {
   // 3. Rebuild local components pool to ensure clean state
   rebuildLocalComponents();
 
-  // 4. Delete from Firebase Cloud (Realtime DB & Firestore)
+  // 4. Delete from Supabase Cloud
   deleteComponentFromCloud(id).catch((err) => {
-    console.warn('[UIForge] Cloud delete failed:', err);
+    console.warn('[UIForge] Supabase delete failed:', err);
   });
 
   // 5. Remove from likes
@@ -1107,19 +992,7 @@ async function deleteComponent(id) {
     persistLikes();
   }
 
-  // 6. Delete from Firestore if firebase provider is active
-  if (CONFIG.DB_PROVIDER === 'firebase') {
-    const db = getFirestoreDB();
-    if (db) {
-      try {
-        await db.collection('components').doc(id).delete();
-      } catch (err) {
-        console.warn('[UIForge] Could not delete from Firestore:', err);
-      }
-    }
-  }
-
-  // 7. Close detail modal if open for this item
+  // 6. Close detail modal if open for this item
   if (STATE.currentModal === id && typeof closeModal === 'function') {
     closeModal();
   }
@@ -1142,70 +1015,17 @@ async function deleteComponent(id) {
  */
 async function likeComponent(id, willBeLiked) {
   const component = findComponentAnywhere(id);
-
-  if (CONFIG.DB_PROVIDER === 'supabase') {
-    const sb = getSupabaseClient();
-    if (sb) {
-      // In a real app you'd check if the user already liked via a separate join table
-      const newLikes = component?.likes ?? 0;
-      const { data, error } = await sb
-        .from('components')
-        .update({ likes: newLikes })
-        .eq('id', id)
-        .select()
-        .single();
-      if (error) throw error;
-      return { liked: willBeLiked, likes: data.likes };
-    }
-  }
-
-  if (CONFIG.DB_PROVIDER === 'firebase') {
-    const db = getFirestoreDB();
-    if (db) {
-      const ref = db.collection('components').doc(id);
-      const delta = willBeLiked ? 1 : -1;
-      await ref.update({
-        likes: firebase.firestore.FieldValue.increment(delta),
-      });
-      return { liked: willBeLiked, likes: component?.likes ?? 0 };
-    }
-  }
-
-  // LOCAL FALLBACK — component state was already updated by handleLike
-  await delay(50);
+  // Likes count & Supabase cloud RPC sync are handled atomically via setComponentLikesCount -> syncLikeToCloud
   return { liked: willBeLiked, likes: component?.likes ?? 0 };
 }
 
 /**
  * incrementViews(id)
- * Increments the view counter on a component and persists it.
- * Called when the detail modal is opened or card is previewed.
+ * Increments the view counter locally and syncs atomically to Supabase RPC.
  *
  * @param {string} id
  */
 async function incrementViews(id) {
-  if (CONFIG.DB_PROVIDER === 'supabase') {
-    const sb = getSupabaseClient();
-    if (sb) {
-      try {
-        await sb.rpc('increment_views', { row_id: id });
-      } catch (e) {
-        console.warn('[UIForge] Supabase increment_views failed:', e);
-      }
-    }
-  }
-
-  if (CONFIG.DB_PROVIDER === 'firebase') {
-    const db = getFirestoreDB();
-    if (db) {
-      try {
-        await db.collection('components').doc(id).update({
-          views: firebase.firestore.FieldValue.increment(1),
-        });
-      } catch (e) {}
-    }
-  }
-
   // Persistent storage in localStorage (update synchronously before async network sync)
   const map = getStoredViewsMap();
   const comp = typeof findComponentAnywhere === 'function' ? findComponentAnywhere(id) : null;
@@ -1228,20 +1048,12 @@ async function incrementViews(id) {
     saveStoredUserUploads(uploads);
   }
 
-  const rtdb = getRealtimeDB();
-  const isFirebaseAuthed =
-    typeof firebase !== 'undefined' &&
-    typeof firebase.auth === 'function' &&
-    !!firebase.auth().currentUser;
-
-  if (rtdb && isFirebaseAuthed && window._rtdbViewsWriteDenied !== true) {
+  // Sync atomically to Supabase PostgreSQL RPC
+  const sb = getSupabaseClient();
+  if (sb) {
     try {
-      await rtdb.ref('components/' + id + '/views').transaction((val) => (val || 0) + 1);
-    } catch (e) {
-      if (e && String(e.message || e).toLowerCase().includes('permission')) {
-        window._rtdbViewsWriteDenied = true;
-      }
-    }
+      await sb.rpc('increment_component_views', { p_component_id: String(id) });
+    } catch (e) {}
   }
 }
 
@@ -1272,14 +1084,14 @@ function getStoredUser() {
       return null;
     }
     const raw = localStorage.getItem('uiforge_user');
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.uid && parsed.uid !== 'local-user-phitsamay') {
+        return parsed;
+      }
+    }
   } catch (e) { }
-  return {
-    uid: 'local-user-phitsamay',
-    displayName: 'Phitsamay',
-    email: 'phitsamay@example.com',
-    photoURL: ''
-  };
+  return null;
 }
 
 const STATE = {
@@ -1999,31 +1811,29 @@ function setComponentLikesCount(id, count, delta = 0) {
 }
 
 async function syncLikeToCloud(id, count, delta = 0) {
-  const rtdb = getRealtimeDB();
-  if (rtdb) {
-    try {
-      if (delta !== 0) {
-        await rtdb.ref('likes/' + id).transaction((curr) => {
-          return Math.max(0, (curr || 0) + delta);
-        });
-      } else {
-        await rtdb.ref('likes/' + id).set(count);
+  const sb = getSupabaseClient();
+  if (!sb) return;
+  try {
+    if (delta !== 0) {
+      await sb.rpc('adjust_component_likes', {
+        p_component_id: String(id),
+        p_delta: delta > 0 ? 1 : -1,
+      });
+    }
+    // Sync personal favorites table when signed in
+    const { data: sessionData } = await sb.auth.getSession();
+    const authUser = sessionData?.session?.user;
+    if (authUser) {
+      if (delta > 0) {
+        await sb.from('user_favorites').upsert(
+          { user_id: authUser.id, component_id: String(id) },
+          { onConflict: 'user_id,component_id' }
+        );
+      } else if (delta < 0) {
+        await sb.from('user_favorites').delete().eq('user_id', authUser.id).eq('component_id', String(id));
       }
-      return;
-    } catch (e) { }
-  }
-  const db = getFirestoreDB();
-  if (db) {
-    try {
-      if (delta !== 0 && typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue) {
-        await db.collection('likes').doc(id).set({
-          count: firebase.firestore.FieldValue.increment(delta)
-        }, { merge: true });
-      } else {
-        await db.collection('likes').doc(id).set({ count: count }, { merge: true });
-      }
-    } catch (e) { }
-  }
+    }
+  } catch (e) {}
 }
 
 const COMPONENT_VIEWS_STORAGE_KEY = 'uiforge_component_views';
@@ -2060,51 +1870,48 @@ function getComponentViewsCount(component) {
 }
 
 async function syncCloudLikes() {
-  const rtdb = getRealtimeDB();
-  const db = getFirestoreDB();
-  if (!rtdb && !db) return;
-  let changed = false;
-  let rtdbSuccess = false;
-  const local = getStoredLikesMap();
+  const sb = getSupabaseClient();
+  if (!sb) return;
 
-  // 1. Try Realtime Database first (fastest & lowest bandwidth)
-  if (rtdb) {
+  let likesChanged = false;
+  let viewsChanged = false;
+  const localLikes = getStoredLikesMap();
+  const localViews = getStoredViewsMap();
+
+  try {
+    const { data, error } = await sb
+      .from('component_stats')
+      .select('component_id, likes, views')
+      .limit(2000);
+
+    if (!error && Array.isArray(data)) {
+      data.forEach((row) => {
+        const cid = row.component_id;
+        if (!cid) return;
+        const cloudLikes = Number(row.likes) || 0;
+        const cloudViews = Number(row.views) || 0;
+        if ((localLikes[cid] || 0) !== cloudLikes) {
+          localLikes[cid] = cloudLikes;
+          likesChanged = true;
+        }
+        if ((localViews[cid] || 0) < cloudViews) {
+          localViews[cid] = cloudViews;
+          viewsChanged = true;
+        }
+      });
+    }
+  } catch (e) {}
+
+  if (viewsChanged) {
     try {
-      const snap = await rtdb.ref('likes').once('value');
-      if (snap && snap.exists()) {
-        rtdbSuccess = true;
-        const val = snap.val() || {};
-        Object.keys(val).forEach((k) => {
-          const cloudVal = Number(val[k]) || 0;
-          if ((local[k] || 0) !== cloudVal) {
-            local[k] = cloudVal;
-            changed = true;
-          }
-        });
-      }
-    } catch (e) { }
+      localStorage.setItem(COMPONENT_VIEWS_STORAGE_KEY, JSON.stringify(localViews));
+    } catch (e) {}
   }
 
-  // 2. Fallback to Firestore only if RTDB is unavailable or empty
-  if (db && !rtdbSuccess) {
+  if (likesChanged) {
     try {
-      const snapshot = await db.collection('likes').get();
-      if (snapshot && !snapshot.empty) {
-        snapshot.forEach((doc) => {
-          const cloudVal = Number(doc.data()?.count) || 0;
-          if ((local[doc.id] || 0) !== cloudVal) {
-            local[doc.id] = cloudVal;
-            changed = true;
-          }
-        });
-      }
-    } catch (e) { }
-  }
-
-  if (changed) {
-    try {
-      localStorage.setItem(COMPONENT_LIKES_STORAGE_KEY, JSON.stringify(local));
-    } catch (e) { }
+      localStorage.setItem(COMPONENT_LIKES_STORAGE_KEY, JSON.stringify(localLikes));
+    } catch (e) {}
 
     // Refresh rendered like buttons in DOM immediately
     document.querySelectorAll('.like-btn').forEach((btn) => {
@@ -3962,7 +3769,7 @@ function initEventHandlers() {
 
 /* ---- Upload Handler ---- */
 async function handleUpload() {
-  if (!STATE.currentUser && CONFIG.DB_PROVIDER === 'firebase') {
+  if (!STATE.currentUser && isSupabaseConfigured()) {
     showToast('Please sign in to submit your component', 'info');
     if (typeof openSigninModal === 'function') {
       openSigninModal('signup', 'Join the Community to submit and share UI elements');
@@ -4088,7 +3895,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Load initial components (with simulated delay for skeleton effect)
   loadComponents(true);
 
-  // Sync community uploads and likes from Firebase cloud database in background
+  // Sync community uploads and stats from Supabase cloud database in background
   syncCommunityUploads();
   syncCloudLikes();
 
@@ -4549,7 +4356,46 @@ ${css}
     try {
       localStorage.setItem('uiforge_comments_' + compId, JSON.stringify(comments));
     } catch (e) { }
+
+    // Sync comment to Supabase PostgreSQL if configured & authenticated
+    const sb = getSupabaseClient();
+    if (sb && STATE.currentUser && isValidUuid(STATE.currentUser.uid)) {
+      sb.from('component_comments').insert({
+        component_id: String(compId),
+        user_id: STATE.currentUser.uid,
+        author: String(comment.author || 'Creator').slice(0, 80),
+        avatar: String(comment.avatar || 'U').slice(0, 4),
+        body: String(comment.text || '').slice(0, 1000),
+        upvotes: 1,
+      }).then(() => {}).catch(() => {});
+    }
     return comments;
+  }
+
+  async function syncCloudCommentsForComponent(compId) {
+    const sb = getSupabaseClient();
+    if (!sb || !compId) return;
+    try {
+      const { data, error } = await sb
+        .from('component_comments')
+        .select('author, avatar, body, upvotes, created_at')
+        .eq('component_id', String(compId))
+        .order('created_at', { ascending: false })
+        .limit(50);
+      if (!error && Array.isArray(data) && data.length > 0) {
+        const mapped = data.map((row) => ({
+          author: row.author || 'Creator',
+          avatar: row.avatar || (row.author ? row.author.charAt(0).toUpperCase() : 'U'),
+          text: row.body || '',
+          upvotes: Number(row.upvotes) || 1,
+          time: row.created_at ? new Date(row.created_at).toLocaleDateString() : 'Recently',
+        }));
+        try {
+          localStorage.setItem('uiforge_comments_' + compId, JSON.stringify(mapped));
+        } catch (e) {}
+        if (currentModalComponentId === compId) renderCommentsList();
+      }
+    } catch (e) {}
   }
 
   function renderCommentsList() {
@@ -4913,6 +4759,7 @@ ${css}
     if (modalCommentsCountBadge) modalCommentsCountBadge.textContent = compComments.length;
     if (modalCommentsTotal) modalCommentsTotal.textContent = `${compComments.length}`;
     renderCommentsList();
+    syncCloudCommentsForComponent(comp.id);
 
     // Check if component has CSS or is Tailwind
     const isTailwind = !!(comp.isTailwind || (!comp.css || !comp.css.trim().length) || /\b(flex|grid|bg-|text-|p-|m-|rounded-|border-)\b/.test(comp.html || ''));
@@ -5611,7 +5458,7 @@ ${css}
     });
   }
 
-  // --- FIREBASE AUTHENTICATION LOGIC ---
+  // --- SUPABASE AUTHENTICATION LOGIC ---
   const signinBtn = document.getElementById('signin-btn');
   const userMenu = document.getElementById('user-menu');
   const userMenuBtn = document.getElementById('user-menu-btn');
@@ -5622,215 +5469,197 @@ ${css}
   const userAvatarPlaceholder = document.getElementById('user-avatar-placeholder');
   const signoutBtn = document.getElementById('signout-btn');
   const googleAuthBtn = document.getElementById('google-auth-btn');
+  const githubAuthBtn = document.getElementById('github-auth-btn');
   const signinModal = document.getElementById('signin-modal');
   const signinCloseBtn = document.getElementById('signin-close-btn');
 
-  // Initialize Firebase (if not already initialized)
-  if (typeof firebase !== 'undefined' && !firebase.apps.length) {
+  // Toggle user dropdown
+  if (userMenuBtn) {
+    userMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isExpanded = !userDropdown.classList.contains('opacity-0');
+      if (isExpanded) {
+        userDropdown.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+        userMenuIcon?.classList.remove('rotate-180');
+      } else {
+        userDropdown.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+        userMenuIcon?.classList.add('rotate-180');
+      }
+    });
+  }
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', () => {
+    if (userDropdown && !userDropdown.classList.contains('opacity-0')) {
+      userDropdown.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+      userMenuIcon?.classList.remove('rotate-180');
+    }
+  });
+
+  function syncUserStateUI() {
+    const user = STATE.currentUser;
+    const isRealUser = !!user;
+    const settings = typeof getUserSettings === 'function' ? getUserSettings() : {};
+
+    if (isRealUser) {
+      if (signinBtn) signinBtn.classList.add('hidden');
+      if (userMenu) userMenu.classList.remove('hidden');
+
+      const displayName = settings.name || (user ? (user.displayName || (user.email ? user.email.split('@')[0] : 'Creator')) : 'Creator');
+      if (userNameEl) userNameEl.textContent = displayName;
+
+      if (user && user.photoURL) {
+        if (userAvatar) {
+          userAvatar.src = user.photoURL;
+          userAvatar.classList.remove('hidden');
+        }
+        if (userAvatarPlaceholder) userAvatarPlaceholder.classList.add('hidden');
+      } else {
+        if (userAvatarPlaceholder) {
+          userAvatarPlaceholder.textContent = displayName.charAt(0).toUpperCase();
+          userAvatarPlaceholder.classList.remove('hidden');
+        }
+        if (userAvatar) userAvatar.classList.add('hidden');
+      }
+    } else {
+      if (signinBtn) signinBtn.classList.remove('hidden');
+      if (userMenu) userMenu.classList.add('hidden');
+    }
+
+    if (typeof updateProfileUserInfo === 'function') updateProfileUserInfo();
+    if (typeof updateHeroStats === 'function') updateHeroStats();
+  }
+
+  async function syncSupabaseUserFavorites(sb, userId) {
+    if (!sb || !isValidUuid(userId)) return;
     try {
-      firebase.initializeApp(CONFIG.FIREBASE);
-    } catch (e) {
-      console.error("Firebase init error:", e);
+      const { data, error } = await sb
+        .from('user_favorites')
+        .select('component_id')
+        .eq('user_id', userId);
+      if (!error && Array.isArray(data) && data.length > 0) {
+        let added = false;
+        data.forEach((row) => {
+          if (row.component_id && !STATE.likedIds.has(row.component_id)) {
+            STATE.likedIds.add(row.component_id);
+            added = true;
+          }
+        });
+        if (added) {
+          persistLikes();
+          renderGrid(STATE.components);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function applySupabaseSession(sb, session) {
+    const sbUser = session?.user || null;
+    if (sbUser) {
+      const normalized = normalizeSupabaseUser(sbUser);
+      STATE.currentUser = normalized;
+      try {
+        localStorage.setItem('uiforge_user', JSON.stringify(normalized));
+        localStorage.removeItem('uiforge_logged_out');
+      } catch (e) {}
+      syncSupabaseUserFavorites(sb, sbUser.id);
+    } else {
+      STATE.currentUser = null;
+      try {
+        localStorage.removeItem('uiforge_user');
+      } catch (e) {}
+    }
+    syncUserStateUI();
+  }
+
+  // Call initially to render correct user menu immediately
+  syncUserStateUI();
+
+  const sbAuthClient = getSupabaseClient();
+  if (sbAuthClient && sbAuthClient.auth) {
+    sbAuthClient.auth.getSession()
+      .then(({ data }) => applySupabaseSession(sbAuthClient, data?.session))
+      .catch(() => {});
+
+    sbAuthClient.auth.onAuthStateChange((event, session) => {
+      applySupabaseSession(sbAuthClient, session);
+      if (event === 'SIGNED_IN') {
+        if (typeof window.closeSigninModal === 'function') window.closeSigninModal();
+      }
+    });
+  }
+
+  // Open Signin Modal
+  if (signinBtn) {
+    signinBtn.addEventListener('click', () => {
+      if (typeof window.openSigninModal === 'function') {
+        window.openSigninModal('signin');
+      } else if (signinModal) {
+        signinModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  }
+
+  const closeAuthDialog = () => {
+    if (typeof window.closeSigninModal === 'function') {
+      window.closeSigninModal();
+    } else if (signinModal) {
+      signinModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+  };
+
+  if (signinCloseBtn) signinCloseBtn.addEventListener('click', closeAuthDialog);
+  const signinBackdropEl = document.getElementById('signin-backdrop');
+  if (signinBackdropEl) signinBackdropEl.addEventListener('click', closeAuthDialog);
+
+  async function triggerSupabaseOAuth(providerName) {
+    const sb = getSupabaseClient();
+    if (!sb) {
+      showToast('Connect Supabase first: paste your Project URL & Anon Key in app.js (CONFIG.SUPABASE).', 'warning', 5000);
+      return;
+    }
+    try {
+      const redirectTo = window.location.origin + window.location.pathname;
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: providerName,
+        options: { redirectTo },
+      });
+      if (error) throw error;
+    } catch (error) {
+      console.error(`[UIForge] ${providerName} OAuth failed:`, error);
+      showToast('Login failed: ' + (error.message || 'Unknown error'), 'error');
     }
   }
 
-  if (typeof firebase !== 'undefined') {
-    const auth = firebase.auth();
+  if (googleAuthBtn) {
+    googleAuthBtn.addEventListener('click', () => triggerSupabaseOAuth('google'));
+  }
 
-    // Toggle dropdown
-    if (userMenuBtn) {
-      userMenuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isExpanded = !userDropdown.classList.contains('opacity-0');
-        if (isExpanded) {
-          userDropdown.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
-          userMenuIcon.classList.remove('rotate-180');
-        } else {
-          userDropdown.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
-          userMenuIcon.classList.add('rotate-180');
-        }
-      });
-    }
+  if (githubAuthBtn) {
+    githubAuthBtn.addEventListener('click', () => triggerSupabaseOAuth('github'));
+  }
 
-    // Close dropdown when clicking outside
-    document.addEventListener('click', () => {
-      if (userDropdown && !userDropdown.classList.contains('opacity-0')) {
+  // Sign Out
+  if (signoutBtn) {
+    signoutBtn.addEventListener('click', async () => {
+      if (userDropdown) {
         userDropdown.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
-        userMenuIcon.classList.remove('rotate-180');
+        userMenuIcon?.classList.remove('rotate-180');
       }
-    });
-
-    function syncUserStateUI() {
-      const user = STATE.currentUser;
-      const isRealUser = !!user;
-      const settings = typeof getUserSettings === 'function' ? getUserSettings() : {};
-
-      if (isRealUser) {
-        if (signinBtn) signinBtn.classList.add('hidden');
-        if (userMenu) userMenu.classList.remove('hidden');
-
-        const displayName = settings.name || (user ? (user.displayName || (user.email ? user.email.split('@')[0] : 'Phitsamay')) : 'Phitsamay');
-        if (userNameEl) userNameEl.textContent = displayName;
-
-        if (user && user.photoURL) {
-          if (userAvatar) {
-            userAvatar.src = user.photoURL;
-            userAvatar.classList.remove('hidden');
-          }
-          if (userAvatarPlaceholder) userAvatarPlaceholder.classList.add('hidden');
-        } else {
-          if (userAvatarPlaceholder) {
-            userAvatarPlaceholder.textContent = displayName.charAt(0).toUpperCase();
-            userAvatarPlaceholder.classList.remove('hidden');
-          }
-          if (userAvatar) userAvatar.classList.add('hidden');
-        }
-      } else {
-        if (signinBtn) signinBtn.classList.remove('hidden');
-        if (userMenu) userMenu.classList.add('hidden');
-      }
-
-      if (typeof updateProfileUserInfo === 'function') updateProfileUserInfo();
-      if (typeof updateHeroStats === 'function') updateHeroStats();
-    }
-
-    // Call initially to render correct user menu immediately
-    syncUserStateUI();
-
-    // Auth State Listener
-    auth.onAuthStateChanged((user) => {
-      const isRealUser = user && !user.isAnonymous;
-      if (isRealUser) {
-        STATE.currentUser = user;
-        try {
-          localStorage.setItem('uiforge_user', JSON.stringify({
-            uid: user.uid,
-            displayName: user.displayName,
-            email: user.email,
-            photoURL: user.photoURL
-          }));
-          localStorage.removeItem('uiforge_logged_out');
-        } catch (e) { }
-      } else if (localStorage.getItem('uiforge_logged_out') === 'true') {
-        STATE.currentUser = null;
-      } else {
-        STATE.currentUser = getStoredUser();
-      }
+      if (typeof closeProfileModal === 'function') closeProfileModal();
+      try {
+        localStorage.setItem('uiforge_logged_out', 'true');
+        localStorage.removeItem('uiforge_user');
+      } catch (e) {}
+      STATE.currentUser = null;
       syncUserStateUI();
-    });
-
-    // Open Signin Modal
-    if (signinBtn) {
-      signinBtn.addEventListener('click', () => {
-        if (typeof openSigninModal === 'function') {
-          openSigninModal('signin');
-        } else if (signinModal) {
-          signinModal.classList.remove('hidden');
-          document.body.style.overflow = 'hidden';
-        }
-      });
-    }
-
-    // Close Signin Modal
-    const closeSigninModal = () => {
-      if (signinModal) {
-        signinModal.classList.add('hidden');
-        document.body.style.overflow = '';
+      const sb = getSupabaseClient();
+      if (sb) {
+        sb.auth.signOut().catch(() => {});
       }
-    };
-
-    if (signinCloseBtn) {
-      signinCloseBtn.addEventListener('click', closeSigninModal);
-    }
-
-    // Close modal when clicking backdrop
-    const signinBackdrop = document.getElementById('signin-backdrop');
-    if (signinBackdrop) {
-      signinBackdrop.addEventListener('click', closeSigninModal);
-    }
-
-    // Google Login
-    if (googleAuthBtn) {
-      googleAuthBtn.addEventListener('click', () => {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        auth.signInWithPopup(provider)
-          .then(() => {
-            closeSigninModal();
-            showToast('Signed in successfully!', 'success');
-          })
-          .catch((error) => {
-            console.error('[UIForge] Google login failed:', error);
-            showToast('Login failed: ' + (error.message || 'Unknown error'), 'error');
-          });
-      });
-    }
-
-    // GitHub Login
-    const githubAuthBtn = document.getElementById('github-auth-btn');
-    if (githubAuthBtn) {
-      githubAuthBtn.addEventListener('click', () => {
-        const provider = new firebase.auth.GithubAuthProvider();
-        auth.signInWithPopup(provider)
-          .then(() => {
-            closeSigninModal();
-            showToast('Signed in with GitHub successfully!', 'success');
-          })
-          .catch((error) => {
-            console.error('[UIForge] GitHub login failed:', error);
-            showToast('GitHub login failed: ' + (error.message || 'Unknown error'), 'error');
-          });
-      });
-    }
-
-    // Sign Out
-    if (signoutBtn) {
-      signoutBtn.addEventListener('click', () => {
-        if (userDropdown) {
-          userDropdown.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
-          userMenuIcon?.classList.remove('rotate-180');
-        }
-        if (typeof closeProfileModal === 'function') closeProfileModal();
-        try {
-          localStorage.setItem('uiforge_logged_out', 'true');
-          localStorage.removeItem('uiforge_user');
-        } catch (e) { }
-        STATE.currentUser = null;
-        syncUserStateUI();
-        if (typeof auth !== 'undefined' && auth.currentUser) {
-          auth.signOut().catch(() => { });
-        }
-        showToast('Signed out successfully.', 'info');
-      });
-    }
-  } else {
-    // Firebase not loaded — provide basic UI-only fallback
-    console.warn("[UIForge] Firebase SDK not loaded, authentication disabled.");
-    const signinBtnEl = document.getElementById('signin-btn');
-    const signinModalEl = document.getElementById('signin-modal');
-    const signinCloseBtnEl = document.getElementById('signin-close-btn');
-    const signinBackdropEl = document.getElementById('signin-backdrop');
-    if (signinBtnEl) {
-      signinBtnEl.addEventListener('click', () => {
-        if (signinModalEl) {
-          signinModalEl.classList.remove('hidden');
-          document.body.style.overflow = 'hidden';
-        }
-      });
-    }
-    const closeAuthModal = () => {
-      if (signinModalEl) {
-        signinModalEl.classList.add('hidden');
-        document.body.style.overflow = '';
-      }
-    };
-    signinCloseBtnEl?.addEventListener('click', closeAuthModal);
-    signinBackdropEl?.addEventListener('click', closeAuthModal);
-    document.getElementById('signin-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      showToast('Authentication not available in this mode.', 'warning');
-    });
-    document.getElementById('google-auth-btn')?.addEventListener('click', () => {
-      showToast('Google authentication not available in this mode.', 'warning');
+      showToast('Signed out successfully.', 'info');
     });
   }
 
@@ -5886,6 +5715,24 @@ ${css}
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     } catch (e) { }
+
+    // Sync profile settings to Supabase `profiles` table when signed in
+    const sb = getSupabaseClient();
+    if (sb && STATE.currentUser && isValidUuid(STATE.currentUser.uid)) {
+      sb.from('profiles').upsert({
+        id: STATE.currentUser.uid,
+        display_name: String(settings.name || STATE.currentUser.displayName || '').slice(0, 80),
+        email: String(settings.email || STATE.currentUser.email || '').slice(0, 160),
+        avatar_url: String(STATE.currentUser.photoURL || ''),
+        location: String(settings.location || '').slice(0, 100),
+        company: String(settings.company || '').slice(0, 100),
+        twitter: String(settings.twitter || '').slice(0, 80),
+        website: String(settings.website || '').slice(0, 200),
+        bio: String(settings.bio || '').slice(0, 500),
+        notify_comments: settings.notifications !== false,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: 'id' }).then(() => {}).catch(() => {});
+    }
   }
 
   function updateProfileCompletion(settings) {
