@@ -696,36 +696,12 @@ async function fetchComponents({
   else if (sort === 'trending') items.sort((a, b) => getTrendingScore(b) - getTrendingScore(a));
   else if (sort === 'random') items.sort(() => 0.5 - Math.random());
   else {
-    items.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-    // Mix categories cleanly on the default 'All' homepage (keeping user uploads pinned first)
-    if (category === 'All' && !search && items.length > 1) {
-      const pinned = [];
-      const buckets = new Map();
-      for (const item of items) {
-        if (item.isUserUpload) {
-          pinned.push(item);
-        } else {
-          const cat = item.category || 'Other';
-          if (!buckets.has(cat)) buckets.set(cat, []);
-          buckets.get(cat).push(item);
-        }
-      }
-      const mixed = [...pinned];
-      const queues = Array.from(buckets.values());
-      let idx = 0;
-      let added = true;
-      while (added) {
-        added = false;
-        for (let q = 0; q < queues.length; q++) {
-          if (idx < queues[q].length) {
-            mixed.push(queues[q][idx]);
-            added = true;
-          }
-        }
-        idx++;
-      }
-      items = mixed;
-    }
+    // Strict chronological order: most recently updated/created first (present -> past)
+    const getTimestamp = (c) => {
+      const t = Date.parse(c.updatedAt || c.createdAt || 0);
+      return Number.isFinite(t) ? t : 0;
+    };
+    items.sort((a, b) => getTimestamp(b) - getTimestamp(a));
   }
 
   let total = items.length;

@@ -182,67 +182,36 @@ window.UIVERSE_MANIFEST = ${JSON.stringify(manifest, null, 2)};
 function updateInitialComponents(categoryCaches, newlySyncedItems = []) {
   const initPath = path.join(DATA_DIR, 'initial_components.js');
   const TARGET_COUNT = 36;
-  const picked = [];
+  const all = [];
   const seen = new Set();
 
-  const tryAdd = (item) => {
-    if (!item || !item.id || seen.has(item.id)) return false;
-    seen.add(item.id);
-    picked.push(item);
-    return true;
-  };
-
-  // Interleave newly synced items across categories first
-  const freshByCat = {};
-  for (const item of newlySyncedItems) {
-    const cat = item.category || 'Buttons';
-    if (!freshByCat[cat]) freshByCat[cat] = [];
-    freshByCat[cat].push(item);
-  }
-  const freshCats = Object.keys(freshByCat);
-  let fIdx = 0;
-  while (picked.length < 18 && freshCats.length > 0) {
-    let added = false;
-    for (const cat of freshCats) {
-      const candidate = freshByCat[cat][fIdx];
-      if (candidate && tryAdd(candidate)) {
-        added = true;
-        if (picked.length >= 18) break;
+  for (const list of Object.values(categoryCaches)) {
+    for (const item of list) {
+      if (item && item.id && !seen.has(item.id)) {
+        seen.add(item.id);
+        all.push(item);
       }
     }
-    if (!added) break;
-    fIdx++;
   }
 
-  // Round-robin fill across all 11 categories
-  const catOrder = [
-    'Buttons', 'Cards', 'Toggles', 'Inputs', 'Checkboxes',
-    'Loaders', 'Forms', 'Radio Buttons', 'Tooltips', 'Patterns', 'Notifications',
-  ];
-  let round = 0;
-  while (picked.length < TARGET_COUNT && round < 12) {
-    let added = false;
-    for (const cat of catOrder) {
-      const list = categoryCaches[cat] || [];
-      const candidate = list[round];
-      if (candidate && tryAdd(candidate)) {
-        added = true;
-        if (picked.length >= TARGET_COUNT) break;
-      }
-    }
-    if (!added) break;
-    round++;
-  }
+  // Strictly newest -> oldest (present -> past)
+  all.sort((a, b) => {
+    const ta = Date.parse(a.updatedAt || a.createdAt || 0) || 0;
+    const tb = Date.parse(b.updatedAt || b.createdAt || 0) || 0;
+    return tb - ta;
+  });
+
+  const picked = all.slice(0, TARGET_COUNT);
 
   const content = `/**
- * UIForge Initial Components Seed (Mixed Categories: Uiverse + HyperUI)
+ * UIForge Initial Components Seed (Sorted Newest -> Oldest)
  * Updated: ${new Date().toISOString()}
  * Total: ${picked.length}
  */
 window.INITIAL_COMPONENTS = ${JSON.stringify(picked, null, 2)};
 `;
   fs.writeFileSync(initPath, content, 'utf8');
-  console.log(`⚡ [Initial Seed] Updated data/initial_components.js with ${picked.length} mixed-category components.`);
+  console.log(`⚡ [Initial Seed] Updated data/initial_components.js with ${picked.length} newest components (present -> past).`);
 }
 
 function parseGalaxyFile(rawText, filePath, categoryName) {
