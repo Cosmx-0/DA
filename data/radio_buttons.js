@@ -1,11 +1,71 @@
 /**
- * UIverse.io Scraped & Synced Data - Radio Buttons
- * Updated: 2026-11-14T15:48:30.641Z
- * Total: 169
+ * UIForge Synced Data (Uiverse.io + HyperUI) - Radio Buttons
+ * Updated: 2026-12-14T07:24:29.944Z
+ * Total: 172
  */
 
 window.UIVERSE_DATA = window.UIVERSE_DATA || {};
 window.UIVERSE_DATA['Radio Buttons'] = [
+  {
+    "id": "hui-hyperui-application-radio-groups-3",
+    "friendlyId": "hyperui-application-radio-groups-3",
+    "title": "Color variant (HyperUI)",
+    "author": "hyperui",
+    "category": "Radio Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.830Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<fieldset class=\"flex flex-wrap gap-3\">\n      <legend class=\"sr-only\">Color</legend>\n\n      <label\n        for=\"ColorBlack\"\n        class=\"block size-8 rounded-full bg-black shadow-sm has-checked:ring-2 has-checked:ring-black has-checked:ring-offset-2\"\n      >\n        <input\n          type=\"radio\"\n          name=\"ColorOption\"\n          value=\"ColorBlack\"\n          id=\"ColorBlack\"\n          class=\"sr-only\"\n          checked\n        />\n\n        <span class=\"sr-only\">Black</span>\n      </label>\n\n      <label\n        for=\"ColorRed\"\n        class=\"block size-8 rounded-full bg-red-500 shadow-sm has-checked:ring-2 has-checked:ring-red-500 has-checked:ring-offset-2\"\n      >\n        <input type=\"radio\" name=\"ColorOption\" value=\"ColorRed\" id=\"ColorRed\" class=\"sr-only\" />\n\n        <span class=\"sr-only\">Red</span>\n      </label>\n\n      <label\n        for=\"ColorBlue\"\n        class=\"block size-8 rounded-full bg-blue-500 shadow-sm has-checked:ring-2 has-checked:ring-blue-500 has-checked:ring-offset-2\"\n      >\n        <input type=\"radio\" name=\"ColorOption\" value=\"ColorBlue\" id=\"ColorBlue\" class=\"sr-only\" />\n\n        <span class=\"sr-only\">Blue</span>\n      </label>\n\n      <label\n        for=\"ColorGold\"\n        class=\"block size-8 rounded-full bg-amber-500 shadow-sm has-checked:ring-2 has-checked:ring-amber-500 has-checked:ring-offset-2\"\n      >\n        <input type=\"radio\" name=\"ColorOption\" value=\"ColorGold\" id=\"ColorGold\" class=\"sr-only\" />\n\n        <span class=\"sr-only\">Gold</span>\n      </label>\n    </fieldset>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "radio-groups"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-radio-groups-2",
+    "friendlyId": "hyperui-application-radio-groups-2",
+    "title": "Base with input (HyperUI)",
+    "author": "hyperui",
+    "category": "Radio Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.843Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<fieldset class=\"space-y-3\">\n      <legend class=\"sr-only\">Delivery</legend>\n\n      <div>\n        <label\n          for=\"DeliveryStandard\"\n          class=\"flex items-center justify-between gap-4 rounded border border-gray-300 bg-white p-3 text-sm font-medium shadow-sm transition-colors hover:bg-gray-50 has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600\"\n        >\n          <div>\n            <p class=\"text-gray-700\">Standard</p>\n\n            <p class=\"text-gray-900\">Free</p>\n          </div>\n\n          <input\n            type=\"radio\"\n            name=\"DeliveryOption\"\n            value=\"DeliveryStandard\"\n            id=\"DeliveryStandard\"\n            class=\"size-5 border-gray-300\"\n            checked\n          />\n        </label>\n      </div>\n\n      <div>\n        <label\n          for=\"DeliveryPriority\"\n          class=\"flex items-center justify-between gap-4 rounded border border-gray-300 bg-white p-3 text-sm font-medium shadow-sm transition-colors hover:bg-gray-50 has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600\"\n        >\n          <div>\n            <p class=\"text-gray-700\">Next Day</p>\n\n            <p class=\"text-gray-900\">£9.99</p>\n          </div>\n\n          <input\n            type=\"radio\"\n            name=\"DeliveryOption\"\n            value=\"DeliveryPriority\"\n            id=\"DeliveryPriority\"\n            class=\"size-5 border-gray-300\"\n          />\n        </label>\n      </div>\n    </fieldset>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "radio-groups"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-radio-groups-1",
+    "friendlyId": "hyperui-application-radio-groups-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Radio Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.833Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<fieldset class=\"space-y-3\">\n      <legend class=\"sr-only\">Delivery</legend>\n\n      <div>\n        <label\n          for=\"DeliveryStandard\"\n          class=\"flex items-center justify-between gap-4 rounded border border-gray-300 bg-white p-3 text-sm font-medium shadow-sm transition-colors hover:bg-gray-50 has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600\"\n        >\n          <p class=\"text-gray-700\">Standard</p>\n\n          <p class=\"text-gray-900\">Free</p>\n\n          <input\n            type=\"radio\"\n            name=\"DeliveryOption\"\n            value=\"DeliveryStandard\"\n            id=\"DeliveryStandard\"\n            class=\"sr-only\"\n            checked\n          />\n        </label>\n      </div>\n\n      <div>\n        <label\n          for=\"DeliveryPriority\"\n          class=\"flex items-center justify-between gap-4 rounded border border-gray-300 bg-white p-3 text-sm font-medium shadow-sm transition-colors hover:bg-gray-50 has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600\"\n        >\n          <p class=\"text-gray-700\">Next Day</p>\n\n          <p class=\"text-gray-900\">£9.99</p>\n\n          <input\n            type=\"radio\"\n            name=\"DeliveryOption\"\n            value=\"DeliveryPriority\"\n            id=\"DeliveryPriority\"\n            class=\"sr-only\"\n          />\n        </label>\n      </div>\n    </fieldset>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "radio-groups"
+    ],
+    "source": "markmead/hyperui"
+  },
   {
     "id": "uiv-342712",
     "title": "soft-baboon-75",

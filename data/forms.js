@@ -1,11 +1,251 @@
 /**
- * UIverse.io Scraped & Synced Data - Forms
- * Updated: 2026-11-14T15:48:22.416Z
- * Total: 240
+ * UIForge Synced Data (Uiverse.io + HyperUI) - Forms
+ * Updated: 2026-12-14T07:24:29.896Z
+ * Total: 252
  */
 
 window.UIVERSE_DATA = window.UIVERSE_DATA || {};
 window.UIVERSE_DATA['Forms'] = [
+  {
+    "id": "hui-hyperui-marketing-newsletter-signup-4",
+    "friendlyId": "hyperui-marketing-newsletter-signup-4",
+    "title": "Dark panel with benefits (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.876Z",
+    "html": "<div class=\"mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8\">\n      <div\n        class=\"rounded-2xl bg-gray-950 px-6 py-12 sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-16\"\n      >\n        <div class=\"max-w-xl\">\n          <h2 class=\"text-2xl font-semibold text-balance text-white sm:text-3xl\">\n            Hear about new releases first\n          </h2>\n\n          <ul class=\"mt-6 space-y-3 text-gray-300\">\n            <li class=\"flex gap-3\">\n              <svg\n                viewBox=\"0 0 20 20\"\n                fill=\"currentColor\"\n                class=\"mt-0.5 size-5 shrink-0 text-emerald-400\"\n                aria-hidden=\"true\"\n              >\n                <path\n                  fill-rule=\"evenodd\"\n                  d=\"M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z\"\n                  clip-rule=\"evenodd\"\n                />\n              </svg>\n\n              Early access to every new feature\n            </li>\n\n            <li class=\"flex gap-3\">\n              <svg\n                viewBox=\"0 0 20 20\"\n                fill=\"currentColor\"\n                class=\"mt-0.5 size-5 shrink-0 text-emerald-400\"\n                aria-hidden=\"true\"\n              >\n                <path\n                  fill-rule=\"evenodd\"\n                  d=\"M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z\"\n                  clip-rule=\"evenodd\"\n                />\n              </svg>\n\n              Release notes written by the people who built it\n            </li>\n\n            <li class=\"flex gap-3\">\n              <svg\n                viewBox=\"0 0 20 20\"\n                fill=\"currentColor\"\n                class=\"mt-0.5 size-5 shrink-0 text-emerald-400\"\n                aria-hidden=\"true\"\n              >\n                <path\n                  fill-rule=\"evenodd\"\n                  d=\"M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z\"\n                  clip-rule=\"evenodd\"\n                />\n              </svg>\n\n              A yearly discount for subscribers\n            </li>\n          </ul>\n        </div>\n\n        <form action=\"#\" class=\"mt-8 w-full max-w-md lg:mt-0\">\n          <label for=\"Email\" class=\"block text-sm font-medium text-white\">Email address</label>\n\n          <div class=\"mt-2 flex flex-col gap-3 sm:flex-row\">\n            <input\n              type=\"email\"\n              id=\"Email\"\n              name=\"email\"\n              autocomplete=\"email\"\n              required\n              placeholder=\"you@company.com\"\n              aria-describedby=\"EmailHelp\"\n              class=\"h-12 w-full rounded-md border-transparent bg-white text-gray-900 shadow-sm\"\n            />\n\n            <button\n              type=\"submit\"\n              class=\"h-12 rounded-md bg-indigo-500 px-6 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-indigo-400 focus:outline-2 focus:outline-offset-2 focus:outline-white\"\n            >\n              Sign up\n            </button>\n          </div>\n\n          <p id=\"EmailHelp\" class=\"mt-3 text-sm text-gray-300\">\n            One email a month. Unsubscribe any time.\n          </p>\n        </form>\n      </div>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "newsletter-signup"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-newsletter-signup-3",
+    "friendlyId": "hyperui-marketing-newsletter-signup-3",
+    "title": "Split with latest issue (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.867Z",
+    "html": "<div class=\"mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8\">\n      <div class=\"grid gap-12 lg:grid-cols-2 lg:items-center\">\n        <div>\n          <p class=\"text-sm font-medium text-indigo-700\">The Friday Brief</p>\n\n          <h2 class=\"mt-2 text-2xl font-semibold text-balance text-gray-900 sm:text-3xl\">\n            Read it once, and you will know what to expect\n          </h2>\n\n          <p class=\"mt-4 max-w-lg text-pretty text-gray-700\">\n            Every issue has five links and one paragraph from the editor. It takes about six minutes\n            to read, and nothing in it is sponsored.\n          </p>\n\n          <form action=\"#\" class=\"mt-8 max-w-md\">\n            <label for=\"Email\" class=\"block text-sm font-medium text-gray-900\">\n              Email address\n            </label>\n\n            <input\n              type=\"email\"\n              id=\"Email\"\n              name=\"email\"\n              autocomplete=\"email\"\n              required\n              placeholder=\"you@company.com\"\n              class=\"mt-2 h-12 w-full rounded-md border-gray-300 shadow-sm\"\n            />\n\n            <button\n              type=\"submit\"\n              class=\"mt-3 h-12 w-full rounded-md bg-indigo-600 px-6 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-600\"\n            >\n              Send me the next issue\n            </button>\n          </form>\n        </div>\n\n        <div class=\"rounded-xl border border-gray-200 bg-gray-50 p-6\">\n          <div class=\"flex items-baseline justify-between gap-4\">\n            <h3 class=\"font-semibold text-gray-900\">Latest issue</h3>\n\n            <p class=\"text-sm text-gray-700\">No. 84 · 21 November</p>\n          </div>\n\n          <ul class=\"mt-4 divide-y divide-gray-200\">\n            <li class=\"py-3\">\n              <p class=\"font-medium text-gray-900\">Why our checkout form lost 9% of buyers</p>\n\n              <p class=\"mt-0.5 text-sm text-gray-700\">Case study · 6 min read</p>\n            </li>\n\n            <li class=\"py-3\">\n              <p class=\"font-medium text-gray-900\">A calmer way to handle empty states</p>\n\n              <p class=\"mt-0.5 text-sm text-gray-700\">Design · 4 min read</p>\n            </li>\n\n            <li class=\"py-3\">\n              <p class=\"font-medium text-gray-900\">Container queries, one year in</p>\n\n              <p class=\"mt-0.5 text-sm text-gray-700\">Code · 8 min read</p>\n            </li>\n          </ul>\n        </div>\n      </div>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "newsletter-signup"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-newsletter-signup-2",
+    "friendlyId": "hyperui-marketing-newsletter-signup-2",
+    "title": "Simple signup centered (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.563Z",
+    "html": "<div class=\"mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8\">\n      <div class=\"rounded-2xl bg-gray-100 px-6 py-12 text-center sm:px-12\">\n        <h2 class=\"mx-auto max-w-lg text-2xl font-semibold text-balance text-gray-900 sm:text-3xl\">\n          Get product updates before they hit the changelog\n        </h2>\n\n        <p class=\"mx-auto mt-4 max-w-md text-pretty text-gray-700\">\n          A short note about twice a month: what we released, what we are testing and what we\n          learned.\n        </p>\n\n        <form action=\"#\" class=\"mx-auto mt-8 max-w-md\">\n          <label for=\"Email\" class=\"sr-only\">Email address</label>\n\n          <div class=\"flex\">\n            <input\n              type=\"email\"\n              id=\"Email\"\n              name=\"email\"\n              autocomplete=\"email\"\n              required\n              placeholder=\"you@company.com\"\n              aria-describedby=\"EmailHelp\"\n              class=\"h-12 min-w-0 flex-1 rounded-l-md rounded-r-none border-gray-300 shadow-sm\"\n            />\n\n            <button\n              type=\"submit\"\n              class=\"h-12 rounded-l-none rounded-r-md bg-indigo-600 px-5 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-600\"\n            >\n              Notify me\n            </button>\n          </div>\n\n          <p id=\"EmailHelp\" class=\"mt-3 text-sm text-gray-700\">\n            Unsubscribe any time.\n            <a href=\"#\" class=\"font-medium text-gray-900 underline hover:no-underline\">\n              Privacy policy\n            </a>\n          </p>\n        </form>\n      </div>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "newsletter-signup"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-newsletter-signup-1",
+    "friendlyId": "hyperui-marketing-newsletter-signup-1",
+    "title": "Simple signup (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.520Z",
+    "html": "<div class=\"mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8\">\n      <div class=\"max-w-xl\">\n        <p class=\"text-sm font-medium text-indigo-700\">The Friday Brief</p>\n\n        <h2 class=\"mt-2 text-2xl font-semibold text-balance text-gray-900 sm:text-3xl\">\n          One email a week on what shipped in design and code\n        </h2>\n\n        <p class=\"mt-4 text-pretty text-gray-700\">\n          Five short reads, picked by our team. Free, every Friday morning, and you can leave with\n          one click.\n        </p>\n\n        <form action=\"#\" class=\"mt-6\">\n          <label for=\"Email\" class=\"sr-only\">Email address</label>\n\n          <div class=\"flex flex-col gap-3 sm:flex-row\">\n            <input\n              type=\"email\"\n              id=\"Email\"\n              name=\"email\"\n              autocomplete=\"email\"\n              required\n              placeholder=\"you@company.com\"\n              aria-describedby=\"EmailHelp\"\n              class=\"h-12 w-full rounded-md border-gray-300 shadow-sm sm:max-w-xs\"\n            />\n\n            <button\n              type=\"submit\"\n              class=\"h-12 rounded-md bg-indigo-600 px-6 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-600\"\n            >\n              Subscribe\n            </button>\n          </div>\n\n          <p id=\"EmailHelp\" class=\"mt-3 text-sm text-gray-700\">\n            Join 12,400 readers. No spam, and we never share your email.\n            <a href=\"#\" class=\"font-medium text-gray-900 underline hover:no-underline\">\n              Privacy policy\n            </a>\n          </p>\n        </form>\n      </div>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "newsletter-signup"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-contact-forms-5",
+    "friendlyId": "hyperui-marketing-contact-forms-5",
+    "title": "Side-by-side form with description (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.477Z",
+    "html": "<div class=\"mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8\">\n      <div class=\"grid grid-cols-1 gap-8 md:grid-cols-2\">\n        <div class=\"md:py-4\">\n          <h2 class=\"text-2xl font-bold text-gray-900 sm:text-3xl\">Get in touch</h2>\n\n          <p class=\"mt-4 text-pretty text-gray-700\">\n            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sed voluptas delectus alias\n            magni velit! Dicta corrupti dignissimos dolor consequatur illum tempore consectetur hic\n            a cupiditate sunt quam, earum nisi aperiam.\n          </p>\n\n          <dl class=\"mt-6 space-y-3\">\n            <div>\n              <dt class=\"sr-only\">Phone number</dt>\n\n              <dd class=\"grid grid-cols-[24px_1fr] items-center gap-2 text-gray-700\">\n                <svg\n                  aria-hidden=\"true\"\n                  xmlns=\"http://www.w3.org/2000/svg\"\n                  fill=\"none\"\n                  viewBox=\"0 0 24 24\"\n                  stroke-width=\"1.5\"\n                  stroke=\"currentColor\"\n                  class=\"size-5\"\n                >\n                  <path\n                    stroke-linecap=\"round\"\n                    stroke-linejoin=\"round\"\n                    d=\"M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3\"\n                  />\n                </svg>\n\n                <span class=\"font-medium\">+1 (555) 123-4567</span>\n              </dd>\n            </div>\n\n            <div>\n              <dt class=\"sr-only\">Email</dt>\n\n              <dd class=\"grid grid-cols-[24px_1fr] items-center gap-2 text-gray-700\">\n                <svg\n                  aria-hidden=\"true\"\n                  xmlns=\"http://www.w3.org/2000/svg\"\n                  fill=\"none\"\n                  viewBox=\"0 0 24 24\"\n                  stroke-width=\"1.5\"\n                  stroke=\"currentColor\"\n                  class=\"size-5\"\n                >\n                  <path\n                    stroke-linecap=\"round\"\n                    stroke-linejoin=\"round\"\n                    d=\"M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75\"\n                  />\n                </svg>\n\n                <span class=\"font-medium\">info@example.com</span>\n              </dd>\n            </div>\n\n            <div>\n              <dt class=\"sr-only\">Location</dt>\n\n              <dd class=\"grid grid-cols-[24px_1fr] items-center gap-2 text-gray-700\">\n                <svg\n                  aria-hidden=\"true\"\n                  xmlns=\"http://www.w3.org/2000/svg\"\n                  fill=\"none\"\n                  viewBox=\"0 0 24 24\"\n                  stroke-width=\"1.5\"\n                  stroke=\"currentColor\"\n                  class=\"size-5\"\n                >\n                  <path\n                    stroke-linecap=\"round\"\n                    stroke-linejoin=\"round\"\n                    d=\"m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25\"\n                  />\n                </svg>\n\n                <span class=\"font-medium\">123 Main St, Anytown, USA</span>\n              </dd>\n            </div>\n          </dl>\n        </div>\n\n        <form action=\"#\" class=\"space-y-4 rounded-lg border border-gray-300 bg-gray-100 p-6\">\n          <div>\n            <label class=\"block text-sm font-medium text-gray-900\" for=\"name\">Name</label>\n\n            <input\n              class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n              id=\"name\"\n              type=\"text\"\n              autocomplete=\"name\"\n              placeholder=\"Your name\"\n            />\n          </div>\n\n          <div>\n            <label class=\"block text-sm font-medium text-gray-900\" for=\"email\">Email</label>\n\n            <input\n              class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n              id=\"email\"\n              type=\"email\"\n              autocomplete=\"email\"\n              placeholder=\"Your email\"\n            />\n          </div>\n\n          <div>\n            <label class=\"block text-sm font-medium text-gray-900\" for=\"message\">Message</label>\n\n            <textarea\n              class=\"mt-1 w-full resize-none rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n              id=\"message\"\n              rows=\"4\"\n              placeholder=\"Your message\"\n            ></textarea>\n          </div>\n\n          <button\n            class=\"block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600\"\n            type=\"submit\"\n          >\n            Send Message\n          </button>\n        </form>\n      </div>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "contact-forms"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-contact-forms-4",
+    "friendlyId": "hyperui-marketing-contact-forms-4",
+    "title": "Grid (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.524Z",
+    "html": "<div class=\"p-6\">\n<form\n      action=\"#\"\n      class=\"mx-auto grid max-w-lg grid-cols-1 gap-4 rounded-lg border border-gray-300 bg-gray-100 p-6 sm:grid-cols-2\"\n    >\n      <div class=\"md:col-span-2\">\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"name\">Name</label>\n\n        <input\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"name\"\n          type=\"text\"\n          autocomplete=\"name\"\n          placeholder=\"Your name\"\n        />\n      </div>\n\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"email\">Email</label>\n\n        <input\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"email\"\n          type=\"email\"\n          autocomplete=\"email\"\n          placeholder=\"Your email\"\n        />\n      </div>\n\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"phone\">Phone</label>\n\n        <input\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"phone\"\n          type=\"tel\"\n          autocomplete=\"tel\"\n          placeholder=\"Your phone\"\n        />\n      </div>\n\n      <div class=\"md:col-span-2\">\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"message\">Message</label>\n\n        <textarea\n          class=\"mt-1 w-full resize-none rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"message\"\n          rows=\"4\"\n          placeholder=\"Your message\"\n        ></textarea>\n      </div>\n\n      <div class=\"md:col-span-2\">\n        <button\n          class=\"block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600\"\n          type=\"submit\"\n        >\n          Send Message\n        </button>\n      </div>\n    </form>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "contact-forms"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-contact-forms-3",
+    "friendlyId": "hyperui-marketing-contact-forms-3",
+    "title": "Base with checkboxes (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.473Z",
+    "html": "<div class=\"p-6\">\n<form\n      action=\"#\"\n      class=\"mx-auto max-w-md space-y-4 rounded-lg border border-gray-300 bg-gray-100 p-6\"\n    >\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"name\">Name</label>\n\n        <input\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"name\"\n          type=\"text\"\n          autocomplete=\"name\"\n          placeholder=\"Your name\"\n        />\n      </div>\n\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"email\">Email</label>\n\n        <input\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"email\"\n          type=\"email\"\n          autocomplete=\"email\"\n          placeholder=\"Your email\"\n        />\n      </div>\n\n      <fieldset>\n        <legend class=\"block text-sm font-medium text-gray-900\">Inquiry</legend>\n\n        <div class=\"mt-2 space-y-2\">\n          <div class=\"flex items-center gap-2\">\n            <input\n              class=\"size-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500\"\n              id=\"general-inquiry\"\n              type=\"checkbox\"\n              name=\"inquiry-type\"\n              value=\"general-inquiry\"\n            />\n\n            <label class=\"block text-sm text-gray-900\" for=\"general-inquiry\">General Inquiry</label>\n          </div>\n\n          <div class=\"flex items-center gap-2\">\n            <input\n              class=\"size-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500\"\n              id=\"support\"\n              type=\"checkbox\"\n              name=\"inquiry-type\"\n              value=\"support\"\n            />\n\n            <label class=\"block text-sm text-gray-900\" for=\"support\">Support</label>\n          </div>\n\n          <div class=\"flex items-center gap-2\">\n            <input\n              class=\"size-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500\"\n              id=\"feedback\"\n              type=\"checkbox\"\n              name=\"inquiry-type\"\n              value=\"feedback\"\n            />\n\n            <label class=\"block text-sm text-gray-900\" for=\"feedback\">Feedback</label>\n          </div>\n\n          <div class=\"flex items-center gap-2\">\n            <input\n              class=\"size-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500\"\n              id=\"other\"\n              type=\"checkbox\"\n              name=\"inquiry-type\"\n              value=\"other\"\n            />\n\n            <label class=\"block text-sm text-gray-900\" for=\"other\">Other</label>\n          </div>\n        </div>\n      </fieldset>\n\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"message\">Message</label>\n\n        <textarea\n          class=\"mt-1 w-full resize-none rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"message\"\n          rows=\"4\"\n          placeholder=\"Your message\"\n        ></textarea>\n      </div>\n\n      <button\n        class=\"block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600\"\n        type=\"submit\"\n      >\n        Send Message\n      </button>\n    </form>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "contact-forms"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-contact-forms-2",
+    "friendlyId": "hyperui-marketing-contact-forms-2",
+    "title": "Base with triage (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.557Z",
+    "html": "<div class=\"p-6\">\n<form\n      action=\"#\"\n      class=\"mx-auto max-w-md space-y-4 rounded-lg border border-gray-300 bg-gray-100 p-6\"\n    >\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"name\">Name</label>\n\n        <input\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"name\"\n          type=\"text\"\n          autocomplete=\"name\"\n          placeholder=\"Your name\"\n        />\n      </div>\n\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"email\">Email</label>\n\n        <input\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"email\"\n          type=\"email\"\n          autocomplete=\"email\"\n          placeholder=\"Your email\"\n        />\n      </div>\n\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"subject\">Subject</label>\n\n        <select\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"subject\"\n        >\n          <option value=\"\">Select a subject</option>\n          <option value=\"general-inquiry\">General Inquiry</option>\n          <option value=\"support\">Support</option>\n          <option value=\"feedback\">Feedback</option>\n        </select>\n      </div>\n\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"priority\">Priority</label>\n\n        <select\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"priority\"\n        >\n          <option value=\"\">Select a priority</option>\n          <option value=\"low\">Low</option>\n          <option value=\"medium\">Medium</option>\n          <option value=\"high\">High</option>\n        </select>\n      </div>\n\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"message\">Message</label>\n\n        <textarea\n          class=\"mt-1 w-full resize-none rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"message\"\n          rows=\"4\"\n          placeholder=\"Your message\"\n        ></textarea>\n      </div>\n\n      <button\n        class=\"block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600\"\n        type=\"submit\"\n      >\n        Send Message\n      </button>\n    </form>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "contact-forms"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-contact-forms-1",
+    "friendlyId": "hyperui-marketing-contact-forms-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.518Z",
+    "html": "<div class=\"p-6\">\n<form\n      action=\"#\"\n      class=\"mx-auto max-w-md space-y-4 rounded-lg border border-gray-300 bg-gray-100 p-6\"\n    >\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"name\">Name</label>\n\n        <input\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"name\"\n          type=\"text\"\n          autocomplete=\"name\"\n          placeholder=\"Your name\"\n        />\n      </div>\n\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"email\">Email</label>\n\n        <input\n          class=\"mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"email\"\n          type=\"email\"\n          autocomplete=\"email\"\n          placeholder=\"Your email\"\n        />\n      </div>\n\n      <div>\n        <label class=\"block text-sm font-medium text-gray-900\" for=\"message\">Message</label>\n\n        <textarea\n          class=\"mt-1 w-full resize-none rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-hidden\"\n          id=\"message\"\n          rows=\"4\"\n          placeholder=\"Your message\"\n        ></textarea>\n      </div>\n\n      <button\n        class=\"block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600\"\n        type=\"submit\"\n      >\n        Send Message\n      </button>\n    </form>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "contact-forms"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-form-layouts-3",
+    "friendlyId": "hyperui-application-form-layouts-3",
+    "title": "Toggles and danger zone (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.502Z",
+    "html": "<div class=\"mx-auto max-w-4xl p-6\">\n<div class=\"space-y-6\">\n      <form\n        action=\"#\"\n        aria-labelledby=\"alerts-heading\"\n        class=\"rounded-lg border border-gray-200 bg-white p-6\"\n      >\n        <h2 id=\"alerts-heading\" class=\"text-base font-semibold text-gray-900\">Notifications</h2>\n        <p class=\"mt-1 text-sm text-gray-600\">Choose what lands in your inbox.</p>\n        <ul class=\"mt-6 divide-y divide-gray-200\">\n          <li class=\"flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0\">\n            <div>\n              <p id=\"new-orders-label\" class=\"text-sm font-medium text-gray-900\">New orders</p>\n              <p id=\"new-orders-description\" class=\"text-xs text-gray-600\">\n                Get notified when a customer places an order.\n              </p>\n            </div>\n            <label\n              for=\"new-orders\"\n              class=\"relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-gray-200 transition has-checked:bg-indigo-600 has-focus-visible:ring-2 has-focus-visible:ring-indigo-600 has-focus-visible:ring-offset-2\"\n            >\n              <input\n                type=\"checkbox\"\n                id=\"new-orders\"\n                aria-labelledby=\"new-orders-label\"\n                aria-describedby=\"new-orders-description\"\n                role=\"switch\"\n                checked\n                class=\"peer sr-only\"\n              />\n              <span\n                class=\"size-4 translate-x-1 rounded-full bg-white transition peer-checked:translate-x-6 rtl:-translate-x-1 rtl:peer-checked:-translate-x-6\"\n              ></span>\n            </label>\n          </li>\n          <li class=\"flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0\">\n            <div>\n              <p id=\"product-news-label\" class=\"text-sm font-medium text-gray-900\">\n                Product updates\n              </p>\n              <p id=\"product-news-description\" class=\"text-xs text-gray-600\">\n                Occasional emails about new features.\n              </p>\n            </div>\n            <label\n              for=\"product-news\"\n              class=\"relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-gray-200 transition has-checked:bg-indigo-600 has-focus-visible:ring-2 has-focus-visible:ring-indigo-600 has-focus-visible:ring-offset-2\"\n            >\n              <input\n                type=\"checkbox\"\n                id=\"product-news\"\n                aria-labelledby=\"product-news-label\"\n                aria-describedby=\"product-news-description\"\n                role=\"switch\"\n                class=\"peer sr-only\"\n              />\n              <span\n                class=\"size-4 translate-x-1 rounded-full bg-white transition peer-checked:translate-x-6 rtl:-translate-x-1 rtl:peer-checked:-translate-x-6\"\n              ></span>\n            </label>\n          </li>\n          <li class=\"flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0\">\n            <div>\n              <p id=\"weekly-digest-label\" class=\"text-sm font-medium text-gray-900\">\n                Weekly summary\n              </p>\n              <p id=\"weekly-digest-description\" class=\"text-xs text-gray-600\">\n                A digest of revenue and orders every Monday.\n              </p>\n            </div>\n            <label\n              for=\"weekly-digest\"\n              class=\"relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-gray-200 transition has-checked:bg-indigo-600 has-focus-visible:ring-2 has-focus-visible:ring-indigo-600 has-focus-visible:ring-offset-2\"\n            >\n              <input\n                type=\"checkbox\"\n                id=\"weekly-digest\"\n                aria-labelledby=\"weekly-digest-label\"\n                aria-describedby=\"weekly-digest-description\"\n                role=\"switch\"\n                checked\n                class=\"peer sr-only\"\n              />\n              <span\n                class=\"size-4 translate-x-1 rounded-full bg-white transition peer-checked:translate-x-6 rtl:-translate-x-1 rtl:peer-checked:-translate-x-6\"\n              ></span>\n            </label>\n          </li>\n        </ul>\n        <div class=\"mt-6 flex justify-end\">\n          <button\n            type=\"submit\"\n            class=\"rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2\"\n          >\n            Save preferences\n          </button>\n        </div>\n      </form>\n      <section\n        aria-labelledby=\"danger-heading\"\n        class=\"rounded-lg border border-red-200 bg-white p-6\"\n      >\n        <h2 id=\"danger-heading\" class=\"text-base font-semibold text-gray-900\">Delete team</h2>\n        <p class=\"mt-1 text-sm text-gray-600\">\n          This removes all customers, orders and billing history, and cannot be undone.\n        </p>\n        <button\n          type=\"button\"\n          class=\"mt-4 rounded-md border border-red-200 px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2\"\n        >\n          Delete team\n        </button>\n      </section>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "form-layouts"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-form-layouts-2",
+    "friendlyId": "hyperui-application-form-layouts-2",
+    "title": "Stacked cards (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.494Z",
+    "html": "<div class=\"mx-auto max-w-4xl p-6\">\n<div class=\"space-y-6\">\n      <form\n        action=\"#\"\n        aria-labelledby=\"account-heading\"\n        class=\"rounded-lg border border-gray-200 bg-white\"\n      >\n        <div class=\"p-6\">\n          <h2 id=\"account-heading\" class=\"text-base font-semibold text-gray-900\">Account</h2>\n          <p class=\"mt-1 text-sm text-gray-600\">Your name and the email we send receipts to.</p>\n          <div class=\"mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2\">\n            <div>\n              <label for=\"account-name\" class=\"block text-sm font-medium text-gray-700\"\n                >Full name</label\n              >\n              <input\n                type=\"text\"\n                id=\"account-name\"\n                autocomplete=\"name\"\n                value=\"Priya Natarajan\"\n                class=\"mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs\"\n              />\n            </div>\n            <div>\n              <label for=\"account-email\" class=\"block text-sm font-medium text-gray-700\"\n                >Email address</label\n              >\n              <input\n                type=\"email\"\n                id=\"account-email\"\n                autocomplete=\"email\"\n                value=\"priya@orbitly.com\"\n                class=\"mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs\"\n              />\n            </div>\n          </div>\n        </div>\n        <div class=\"flex justify-end border-t border-gray-200 bg-gray-50 px-6 py-3\">\n          <button\n            type=\"submit\"\n            class=\"rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2\"\n          >\n            Save account\n          </button>\n        </div>\n      </form>\n      <form\n        action=\"#\"\n        aria-labelledby=\"password-heading\"\n        class=\"rounded-lg border border-gray-200 bg-white\"\n      >\n        <div class=\"p-6\">\n          <h2 id=\"password-heading\" class=\"text-base font-semibold text-gray-900\">Password</h2>\n          <p class=\"mt-1 text-sm text-gray-600\">Use at least 12 characters.</p>\n          <div class=\"mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2\">\n            <div class=\"sm:col-span-2\">\n              <label for=\"current-password\" class=\"block text-sm font-medium text-gray-700\"\n                >Current password</label\n              >\n              <input\n                type=\"password\"\n                id=\"current-password\"\n                autocomplete=\"current-password\"\n                class=\"mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs\"\n              />\n            </div>\n            <div>\n              <label for=\"new-password\" class=\"block text-sm font-medium text-gray-700\"\n                >New password</label\n              >\n              <input\n                type=\"password\"\n                id=\"new-password\"\n                autocomplete=\"new-password\"\n                aria-describedby=\"new-password-hint\"\n                class=\"mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs\"\n              />\n              <p id=\"new-password-hint\" class=\"mt-1 text-xs text-gray-600\">\n                At least 12 characters.\n              </p>\n            </div>\n            <div>\n              <label for=\"confirm-password\" class=\"block text-sm font-medium text-gray-700\"\n                >Confirm new password</label\n              >\n              <input\n                type=\"password\"\n                id=\"confirm-password\"\n                autocomplete=\"new-password\"\n                class=\"mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs\"\n              />\n            </div>\n          </div>\n        </div>\n        <div class=\"flex justify-end border-t border-gray-200 bg-gray-50 px-6 py-3\">\n          <button\n            type=\"submit\"\n            class=\"rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2\"\n          >\n            Update password\n          </button>\n        </div>\n      </form>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "form-layouts"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-form-layouts-1",
+    "friendlyId": "hyperui-application-form-layouts-1",
+    "title": "Sectioned (HyperUI)",
+    "author": "hyperui",
+    "category": "Forms",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.511Z",
+    "html": "<div class=\"mx-auto max-w-4xl p-6\">\n<form action=\"#\" class=\"divide-y divide-gray-200\">\n      <section\n        aria-labelledby=\"profile-heading\"\n        class=\"grid grid-cols-1 gap-6 py-8 first:pt-0 md:grid-cols-3\"\n      >\n        <div>\n          <h2 id=\"profile-heading\" class=\"text-base font-semibold text-gray-900\">Profile</h2>\n          <p class=\"mt-1 text-sm text-gray-600\">This is shown to the rest of your team.</p>\n        </div>\n        <div class=\"grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-2\">\n          <div>\n            <label for=\"full-name\" class=\"block text-sm font-medium text-gray-700\">Full name</label>\n            <input\n              type=\"text\"\n              id=\"full-name\"\n              autocomplete=\"name\"\n              value=\"Priya Natarajan\"\n              class=\"mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs\"\n            />\n          </div>\n          <div>\n            <label for=\"email-address\" class=\"block text-sm font-medium text-gray-700\"\n              >Email address</label\n            >\n            <input\n              type=\"email\"\n              id=\"email-address\"\n              autocomplete=\"email\"\n              value=\"priya@orbitly.com\"\n              class=\"mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs\"\n            />\n          </div>\n          <div class=\"sm:col-span-2\">\n            <label for=\"bio\" class=\"block text-sm font-medium text-gray-700\">Bio</label>\n            <textarea\n              id=\"bio\"\n              rows=\"3\"\n              aria-describedby=\"bio-hint\"\n              class=\"mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs\"\n            >\nHead of operations at Orbitly.</textarea>\n            <p id=\"bio-hint\" class=\"mt-1 text-xs text-gray-600\">\n              A short line about your role. Up to 160 characters.\n            </p>\n          </div>\n        </div>\n      </section>\n      <section\n        aria-labelledby=\"regional-heading\"\n        class=\"grid grid-cols-1 gap-6 py-8 md:grid-cols-3\"\n      >\n        <div>\n          <h2 id=\"regional-heading\" class=\"text-base font-semibold text-gray-900\">Regional</h2>\n          <p class=\"mt-1 text-sm text-gray-600\">Dates, times and currency use these settings.</p>\n        </div>\n        <div class=\"grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-2\">\n          <div>\n            <label for=\"language\" class=\"block text-sm font-medium text-gray-700\">Language</label>\n            <select\n              id=\"language\"\n              class=\"mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs\"\n            >\n              <option selected>English</option>\n              <option>Deutsch</option>\n              <option>Français</option>\n            </select>\n          </div>\n          <div>\n            <label for=\"timezone\" class=\"block text-sm font-medium text-gray-700\">Time zone</label>\n            <select\n              id=\"timezone\"\n              class=\"mt-1 w-full rounded-md border-gray-200 text-sm text-gray-900 shadow-xs\"\n            >\n              <option selected>London (GMT)</option>\n              <option>New York (EST)</option>\n              <option>Tokyo (JST)</option>\n            </select>\n          </div>\n        </div>\n      </section>\n      <div class=\"flex justify-end gap-3 pt-6\">\n        <button\n          type=\"button\"\n          class=\"rounded-md border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2\"\n        >\n          Cancel\n        </button>\n        <button\n          type=\"submit\"\n          class=\"rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2\"\n        >\n          Save changes\n        </button>\n      </div>\n    </form>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "form-layouts"
+    ],
+    "source": "markmead/hyperui"
+  },
   {
     "id": "uiv-934707",
     "title": "funny-badger-91",

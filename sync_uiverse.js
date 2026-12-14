@@ -1,24 +1,34 @@
 /**
- * UIverse.io Upstream Real-time Synchronizer for UIForge
- * 
- * Capabilities:
- * 1. Fetches all components directly from the official upstream repository: uiverse-io/galaxy
- * 2. Parses HTML structure, CSS stylesheet, creator metadata, friendlyId, and tags.
- * 3. Compares with existing components in data/*.js to prevent duplicates.
- * 4. Downloads missing items in concurrent batches and merges into local data files.
- * 5. Automatically updates data/manifest.js with new categories and accurate totals.
- * 6. Tracks upstream git commit SHAs in data/sync_state.json for incremental sync.
- * 7. Supports watch/daemon mode (--watch) for continuous periodic synchronization.
+ * UIForge Multi-Source Official Open-Source Synchronizer
+ *
+ * Syncs ONLY from official MIT-licensed GitHub repositories via GitHub API:
+ * 1. uiverse-io/galaxy  (Pure CSS & Tailwind community components)
+ * 2. markmead/hyperui   (Actively updated 2026 Tailwind HTML components, Zero-JS)
+ *
+ * Safety & Efficiency Features:
+ * - Ultra-economical SHA check (only 2 GitHub API calls/day if unchanged).
+ * - Double Deduplication: ID/Key check + SHA-256 Content Hash of normalized HTML+CSS.
+ * - Zero-JS Safety Filter before ingesting any component.
+ * - Automatically updates data/<category>.js, data/manifest.js, data/initial_components.js,
+ *   and data/sync_state.json.
  */
 
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
+const crypto = require('crypto');
 
 const WORKSPACE_DIR = __dirname;
 const DATA_DIR = path.join(WORKSPACE_DIR, 'data');
 const SYNC_STATE_FILE = path.join(DATA_DIR, 'sync_state.json');
-const GITHUB_API_BASE = 'https://api.github.com/repos/uiverse-io/galaxy';
-const RAW_BASE = 'https://raw.githubusercontent.com/uiverse-io/galaxy/main';
+
+const GALAXY_API = 'https://api.github.com/repos/uiverse-io/galaxy';
+const GALAXY_RAW = 'https://raw.githubusercontent.com/uiverse-io/galaxy/main';
+
+const HYPERUI_API = 'https://api.github.com/repos/markmead/hyperui';
+const HYPERUI_RAW = 'https://raw.githubusercontent.com/markmead/hyperui/main';
+
+const CONCURRENCY = 10;
 
 const CATEGORY_MAP = {
   'Buttons':         { name: 'Buttons',        file: 'buttons.js' },
@@ -34,27 +44,44 @@ const CATEGORY_MAP = {
   'loaders':         { name: 'Loaders',        file: 'loaders.js' },
 };
 
-// Batch concurrency for fast parallel downloads
-const CONCURRENCY = 15;
+// Maps HyperUI `public/examples/<group>/<folder>` -> UIForge category metadata
+const HYPERUI_CATEGORY_MAP = {
+  'marketing/buttons':          CATEGORY_MAP['Buttons'],
+  'neobrutalism/buttons':       CATEGORY_MAP['Buttons'],
+  'application/button-groups':  CATEGORY_MAP['Buttons'],
+  'marketing/cards':            CATEGORY_MAP['Cards'],
+  'marketing/blog-cards':       CATEGORY_MAP['Cards'],
+  'marketing/product-cards':    CATEGORY_MAP['Cards'],
+  'neobrutalism/cards':         CATEGORY_MAP['Cards'],
+  'application/checkboxes':     CATEGORY_MAP['Checkboxes'],
+  'neobrutalism/checkboxes':    CATEGORY_MAP['Checkboxes'],
+  'application/inputs':         CATEGORY_MAP['Inputs'],
+  'neobrutalism/inputs':        CATEGORY_MAP['Inputs'],
+  'application/selects':        CATEGORY_MAP['Inputs'],
+  'neobrutalism/selects':       CATEGORY_MAP['Inputs'],
+  'application/toggles':        CATEGORY_MAP['Toggle-switches'],
+  'application/loaders':        CATEGORY_MAP['loaders'],
+  'application/progress-bars':  CATEGORY_MAP['loaders'],
+  'neobrutalism/progress-bars': CATEGORY_MAP['loaders'],
+  'application/radio-groups':   CATEGORY_MAP['Radio-buttons'],
+  'application/form-layouts':   CATEGORY_MAP['Forms'],
+  'marketing/contact-forms':    CATEGORY_MAP['Forms'],
+  'marketing/newsletter-signup':CATEGORY_MAP['Forms'],
+  'application/toasts':         CATEGORY_MAP['Notifications'],
+  'neobrutalism/alerts':        CATEGORY_MAP['Notifications'],
+  'marketing/announcements':    CATEGORY_MAP['Notifications'],
+};
 
-async function fetchJson(url) {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': 'uiforge-synchronizer/1.0' }
-  });
+async function fetchUpstream(url, asJson = false) {
+  const headers = { 'User-Agent': 'uiforge-synchronizer/2.1' };
+  if (process.env.GITHUB_TOKEN) {
+    headers['Authorization'] = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  const res = await fetch(url, { headers });
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} from ${url}`);
   }
-  return res.json();
-}
-
-async function fetchText(url) {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': 'uiforge-synchronizer/1.0' }
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} from ${url}`);
-  }
-  return res.text();
+  return asJson ? res.json() : res.text();
 }
 
 function loadSyncState() {
@@ -63,28 +90,41 @@ function loadSyncState() {
       return JSON.parse(fs.readFileSync(SYNC_STATE_FILE, 'utf8'));
     } catch (e) {}
   }
-  return { lastCommitSha: null, lastSync: null, totalSynced: 0 };
+  return { lastCommitSha: null, hyperuiCommitSha: null, lastSync: null, totalSynced: 0 };
 }
 
 function saveSyncState(state) {
   fs.writeFileSync(SYNC_STATE_FILE, JSON.stringify(state, null, 2), 'utf8');
 }
 
-/**
- * Loads all existing items from data/<file>
- */
+function computeContentHash(html, css) {
+  const norm = (String(html || '') + '\n' + String(css || ''))
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+  return crypto.createHash('sha256').update(norm).digest('hex');
+}
+
+function isSafeHtmlCss(html, css) {
+  const h = String(html || '');
+  const c = String(css || '');
+  if (!h.trim()) return false;
+  if (/<script\b|javascript:/i.test(h)) return false;
+  if (/\son[a-z]+\s*=/i.test(h)) return false;
+  if (/<(iframe|object|embed)\b/i.test(h)) return false;
+  if (/<\/style/i.test(c)) return false;
+  return true;
+}
+
 function loadCategoryItems(filename, categoryName) {
   const filePath = path.join(DATA_DIR, filename);
-  if (!fs.existsSync(filePath)) {
-    return [];
-  }
+  if (!fs.existsSync(filePath)) return [];
   try {
     const code = fs.readFileSync(filePath, 'utf8');
     const sandbox = { window: {} };
-    const vm = require('vm');
     vm.createContext(sandbox);
     vm.runInContext(code, sandbox);
-    if (sandbox.window.UIVERSE_DATA && sandbox.window.UIVERSE_DATA[categoryName]) {
+    if (sandbox.window.UIVERSE_DATA && Array.isArray(sandbox.window.UIVERSE_DATA[categoryName])) {
       return sandbox.window.UIVERSE_DATA[categoryName];
     }
   } catch (err) {
@@ -93,13 +133,10 @@ function loadCategoryItems(filename, categoryName) {
   return [];
 }
 
-/**
- * Saves category items to data/<file>
- */
 function saveCategoryItems(filename, categoryName, items) {
   const filePath = path.join(DATA_DIR, filename);
   const content = `/**
- * UIverse.io Scraped & Synced Data - ${categoryName}
+ * UIForge Synced Data (Uiverse.io + HyperUI) - ${categoryName}
  * Updated: ${new Date().toISOString()}
  * Total: ${items.length}
  */
@@ -110,47 +147,104 @@ window.UIVERSE_DATA['${categoryName}'] = ${JSON.stringify(items, null, 2)};
   fs.writeFileSync(filePath, content, 'utf8');
 }
 
-/**
- * Updates data/manifest.js
- */
-function updateManifest() {
+function updateManifest(categoryCaches) {
   const manifestPath = path.join(DATA_DIR, 'manifest.js');
   const categories = {};
   let total = 0;
 
-  for (const [folder, meta] of Object.entries(CATEGORY_MAP)) {
-    const items = loadCategoryItems(meta.file, meta.name);
+  for (const meta of Object.values(CATEGORY_MAP)) {
+    const items = categoryCaches[meta.name] || loadCategoryItems(meta.file, meta.name);
     if (items.length > 0) {
-      categories[meta.name] = {
-        count: items.length,
-        file: meta.file
-      };
+      categories[meta.name] = { count: items.length, file: meta.file };
       total += items.length;
     }
   }
 
   const manifest = {
-    total: total,
+    total,
     updatedAt: new Date().toISOString(),
-    categories: categories
+    sources: ['uiverse-io/galaxy', 'markmead/hyperui'],
+    categories,
   };
-
   const fileContent = `/**
- * UIverse Components Manifest Metadata
+ * UIForge Components Manifest Metadata
+ * Sources: uiverse-io/galaxy + markmead/hyperui (MIT)
  * Updated: ${manifest.updatedAt}
  * Total Components: ${total.toLocaleString()}
  */
 window.UIVERSE_MANIFEST = ${JSON.stringify(manifest, null, 2)};
 `;
-
   fs.writeFileSync(manifestPath, fileContent, 'utf8');
-  console.log(`\n📄 [Manifest] Updated data/manifest.js with ${total.toLocaleString()} components across ${Object.keys(categories).length} categories!`);
+  console.log(`📄 [Manifest] Updated data/manifest.js (${total.toLocaleString()} components / ${Object.keys(categories).length} categories)`);
   return total;
 }
 
-/**
- * Processes a single HTML file from uiverse-io/galaxy
+function updateInitialComponents(categoryCaches, newlySyncedItems = []) {
+  const initPath = path.join(DATA_DIR, 'initial_components.js');
+  const TARGET_COUNT = 36;
+  const picked = [];
+  const seen = new Set();
+
+  const tryAdd = (item) => {
+    if (!item || !item.id || seen.has(item.id)) return false;
+    seen.add(item.id);
+    picked.push(item);
+    return true;
+  };
+
+  // Interleave newly synced items across categories first
+  const freshByCat = {};
+  for (const item of newlySyncedItems) {
+    const cat = item.category || 'Buttons';
+    if (!freshByCat[cat]) freshByCat[cat] = [];
+    freshByCat[cat].push(item);
+  }
+  const freshCats = Object.keys(freshByCat);
+  let fIdx = 0;
+  while (picked.length < 18 && freshCats.length > 0) {
+    let added = false;
+    for (const cat of freshCats) {
+      const candidate = freshByCat[cat][fIdx];
+      if (candidate && tryAdd(candidate)) {
+        added = true;
+        if (picked.length >= 18) break;
+      }
+    }
+    if (!added) break;
+    fIdx++;
+  }
+
+  // Round-robin fill across all 11 categories
+  const catOrder = [
+    'Buttons', 'Cards', 'Toggles', 'Inputs', 'Checkboxes',
+    'Loaders', 'Forms', 'Radio Buttons', 'Tooltips', 'Patterns', 'Notifications',
+  ];
+  let round = 0;
+  while (picked.length < TARGET_COUNT && round < 12) {
+    let added = false;
+    for (const cat of catOrder) {
+      const list = categoryCaches[cat] || [];
+      const candidate = list[round];
+      if (candidate && tryAdd(candidate)) {
+        added = true;
+        if (picked.length >= TARGET_COUNT) break;
+      }
+    }
+    if (!added) break;
+    round++;
+  }
+
+  const content = `/**
+ * UIForge Initial Components Seed (Mixed Categories: Uiverse + HyperUI)
+ * Updated: ${new Date().toISOString()}
+ * Total: ${picked.length}
  */
+window.INITIAL_COMPONENTS = ${JSON.stringify(picked, null, 2)};
+`;
+  fs.writeFileSync(initPath, content, 'utf8');
+  console.log(`⚡ [Initial Seed] Updated data/initial_components.js with ${picked.length} mixed-category components.`);
+}
+
 function parseGalaxyFile(rawText, filePath, categoryName) {
   const filename = path.basename(filePath, '.html');
   const parts = filename.split('_');
@@ -160,78 +254,103 @@ function parseGalaxyFile(rawText, filePath, categoryName) {
   const styleMatch = rawText.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
   const css = styleMatch ? styleMatch[1].trim() : '';
   const html = rawText.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '').trim();
+  if (!isSafeHtmlCss(html, css)) return null;
 
-  // Extract tags from CSS comment
   const tagMatch = css.match(/Tags:\s*([^\*\/]+)/i);
   const tags = tagMatch ? tagMatch[1].split(',').map((t) => t.trim().toLowerCase()) : [];
-
-  const title = friendlyId
-    .replace(/-/g, ' ')
-    .replace(/\b\w/g, (l) => l.toUpperCase());
-
-  const randomDigits = Math.floor(100000 + Math.random() * 900000);
-  const id = `uiv-${randomDigits}`;
+  const title = friendlyId.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
 
   return {
-    id: id,
-    title: title,
-    author: author,
+    id: `uiv-${Math.floor(100000 + Math.random() * 900000)}`,
+    friendlyId,
+    title,
+    author,
     category: categoryName,
     likes: 0,
     views: 0,
     liked: false,
     createdAt: new Date().toISOString(),
-    html: html,
-    css: css,
-    tags: tags
+    html,
+    css,
+    tags,
+    source: 'uiverse-galaxy',
   };
 }
 
-async function runSync() {
-  console.log('================================================================');
-  console.log('🚀 [UIForge Sync] Checking upstream uiverse-io/galaxy repository...');
-  console.log('================================================================');
+function parseHyperUIFile(rawText, filePath, categoryName) {
+  const titleMatch = rawText.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  let title = '';
+  if (titleMatch) {
+    // e.g. "Solid and bordered - Buttons - HyperUI" -> "Solid and bordered"
+    title = titleMatch[1].split(' - ')[0].trim();
+  }
+  const parts = filePath.split('/');
+  const group = parts[2] || 'ui';
+  const folder = parts[3] || 'component';
+  const num = path.basename(filePath, '.html');
+  const slug = `hyperui-${group}-${folder}-${num}`.toLowerCase();
 
-  const syncState = loadSyncState();
+  if (!title) {
+    title = `${folder.replace(/-/g, ' ')} #${num}`.replace(/\b\w/g, (l) => l.toUpperCase());
+  }
 
-  // 1. Get latest commit SHA
-  let latestCommitSha = null;
+  const bodyMatch = rawText.match(/<body([^>]*)>([\s\S]*?)<\/body>/i);
+  if (!bodyMatch) return null;
+
+  const bodyAttrs = bodyMatch[1] || '';
+  let bodyInner = bodyMatch[2].trim();
+  // Strip any script tags just in case before safety check
+  bodyInner = bodyInner.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').trim();
+
+  // Preserve body layout classes (e.g. flex gap-4) inside a clean wrapper div
+  const clsMatch = bodyAttrs.match(/class\s*=\s*["']([^"']+)["']/i);
+  const html = clsMatch
+    ? `<div class="${clsMatch[1]}">\n${bodyInner}\n</div>`
+    : bodyInner;
+
+  const css = '';
+  if (!isSafeHtmlCss(html, css)) return null;
+
+  return {
+    id: `hui-${slug}`,
+    friendlyId: slug,
+    title: `${title} (HyperUI)`,
+    author: 'hyperui',
+    category: categoryName,
+    likes: 0,
+    views: 0,
+    liked: false,
+    createdAt: new Date().toISOString(),
+    html,
+    css,
+    tags: ['tailwind', 'hyperui', group, folder],
+    source: 'markmead/hyperui',
+  };
+}
+
+async function syncGalaxy(categoryCaches, existingKeys, contentHashes, dirtyCategories, syncState) {
+  console.log('\n📦 [1/2 GitHub: uiverse-io/galaxy] Checking latest commit...');
+  let latestSha = null;
   try {
-    const commits = await fetchJson(`${GITHUB_API_BASE}/commits?per_page=1`);
+    const commits = await fetchUpstream(`${GALAXY_API}/commits?per_page=1`, true);
     if (commits && commits.length > 0) {
-      latestCommitSha = commits[0].sha;
-      console.log(`📌 Upstream Latest Commit: ${latestCommitSha.slice(0, 7)} (${commits[0].commit.message.split('\n')[0]})`);
+      latestSha = commits[0].sha;
+      console.log(`📌 [Galaxy] Latest commit: ${latestSha.slice(0, 7)}`);
     }
   } catch (err) {
-    console.warn(`[Sync] Warning fetching commits:`, err.message);
+    console.warn(`[Galaxy] Skipped (${err.message})`);
+    return { added: [], latestSha: null };
   }
 
-  // 2. Fetch entire repository tree
-  console.log('📥 Fetching upstream galaxy tree...');
-  const treeData = await fetchJson(`${GITHUB_API_BASE}/git/trees/main?recursive=1`);
+  if (latestSha && syncState.lastCommitSha === latestSha && !process.argv.includes('--force')) {
+    console.log('✅ [Galaxy] Commit SHA unchanged (1 API call used).');
+    return { added: [], latestSha };
+  }
+
+  const added = [];
+  const treeData = await fetchUpstream(`${GALAXY_API}/git/trees/main?recursive=1`, true);
   const htmlEntries = (treeData.tree || []).filter((t) => t.path.endsWith('.html'));
-  console.log(`📦 Found ${htmlEntries.length} total element files in upstream galaxy.`);
-
-  // 3. Load all existing component keys to prevent duplicates
-  const existingKeys = new Set();
-  const categoryCaches = {};
-
-  for (const [folder, meta] of Object.entries(CATEGORY_MAP)) {
-    const items = loadCategoryItems(meta.file, meta.name);
-    categoryCaches[meta.name] = items;
-    items.forEach((c) => {
-      const a = (c.author || '').trim().toLowerCase();
-      const t = (c.title || '').trim().toLowerCase();
-      existingKeys.add(`${a}_${t}`);
-      existingKeys.add(t);
-    });
-  }
-
-  console.log(`🔍 Current local database has ${existingKeys.size} indexed keys.`);
-
-  // 4. Identify missing items to fetch
   const missingByCat = {};
-  let totalMissing = 0;
 
   for (const entry of htmlEntries) {
     const parts = entry.path.split('/');
@@ -246,90 +365,183 @@ async function runSync() {
     const friendlyId = (fParts.slice(1).join('_') || base).trim().toLowerCase();
     const titleClean = friendlyId.replace(/-/g, ' ');
 
-    const key1 = `${author}_${friendlyId}`;
-    const key2 = `${author}_${titleClean}`;
-    const key3 = friendlyId;
-
-    if (!existingKeys.has(key1) && !existingKeys.has(key2) && !existingKeys.has(key3)) {
+    if (!existingKeys.has(`${author}_${friendlyId}`) && !existingKeys.has(`${author}_${titleClean}`) && !existingKeys.has(friendlyId)) {
       if (!missingByCat[catMeta.name]) missingByCat[catMeta.name] = [];
-      missingByCat[catMeta.name].push({ path: entry.path, folder: folder, meta: catMeta });
-      totalMissing++;
+      missingByCat[catMeta.name].push({ path: entry.path, meta: catMeta });
     }
   }
 
-  console.log(`✨ Found ${totalMissing} new/missing elements to ingest across ${Object.keys(missingByCat).length} categories!`);
-
-  if (totalMissing === 0) {
-    console.log('🎉 Everything is already 100% up to date with upstream Uiverse!');
-    updateManifest();
-    syncState.lastSync = new Date().toISOString();
-    if (latestCommitSha) syncState.lastCommitSha = latestCommitSha;
-    saveSyncState(syncState);
-    return;
-  }
-
-  // 5. Ingest in concurrent batches
-  let ingestedCount = 0;
-
   for (const [catName, fileList] of Object.entries(missingByCat)) {
-    console.log(`\n⏳ Ingesting ${fileList.length} new components into [${catName}]...`);
     const targetItems = categoryCaches[catName];
-    const catMeta = fileList[0].meta;
-
-    // Process with concurrency limit
     for (let i = 0; i < fileList.length; i += CONCURRENCY) {
       const chunk = fileList.slice(i, i + CONCURRENCY);
       const results = await Promise.all(
         chunk.map(async (item) => {
           try {
-            const rawUrl = `${RAW_BASE}/${encodeURIComponent(item.path).replace(/%2F/g, '/')}`;
-            const text = await fetchText(rawUrl);
+            const rawUrl = `${GALAXY_RAW}/${encodeURIComponent(item.path).replace(/%2F/g, '/')}`;
+            const text = await fetchUpstream(rawUrl, false);
             return parseGalaxyFile(text, item.path, catName);
           } catch (e) {
-            console.warn(`[Sync] Failed to download ${item.path}:`, e.message);
             return null;
           }
         })
       );
-
       results.forEach((parsed) => {
-        if (parsed) {
-          targetItems.push(parsed);
-          ingestedCount++;
-        }
+        if (!parsed) return;
+        const hash = computeContentHash(parsed.html, parsed.css);
+        if (contentHashes.has(hash)) return;
+        contentHashes.add(hash);
+        existingKeys.add(parsed.id.toLowerCase());
+        targetItems.unshift(parsed);
+        added.push(parsed);
+        dirtyCategories.add(catName);
       });
-
-      process.stdout.write(`  [${ingestedCount}/${totalMissing}] `);
     }
-
-    // Save updated category file
-    saveCategoryItems(catMeta.file, catName, targetItems);
-    console.log(`\n💾 Saved data/${catMeta.file} (Total: ${targetItems.length} components)`);
   }
 
-  // 6. Update manifest
-  const newGrandTotal = updateManifest();
+  return { added, latestSha };
+}
 
-  // 7. Update sync state
+async function syncHyperUI(categoryCaches, existingKeys, contentHashes, dirtyCategories, syncState) {
+  console.log('\n⚡ [2/2 GitHub: markmead/hyperui] Checking latest commit...');
+  let latestSha = null;
+  try {
+    const commits = await fetchUpstream(`${HYPERUI_API}/commits?per_page=1`, true);
+    if (commits && commits.length > 0) {
+      latestSha = commits[0].sha;
+      console.log(`📌 [HyperUI] Latest commit: ${latestSha.slice(0, 7)} (${commits[0].commit.committer.date.slice(0, 10)})`);
+    }
+  } catch (err) {
+    console.warn(`[HyperUI] Skipped (${err.message})`);
+    return { added: [], latestSha: null };
+  }
+
+  if (latestSha && syncState.hyperuiCommitSha === latestSha && !process.argv.includes('--force')) {
+    console.log('✅ [HyperUI] Commit SHA unchanged (1 API call used).');
+    return { added: [], latestSha };
+  }
+
+  const added = [];
+  const treeData = await fetchUpstream(`${HYPERUI_API}/git/trees/HEAD?recursive=1`, true);
+  const entries = (treeData.tree || []).filter(
+    (t) => t.path.startsWith('public/examples/') && t.path.endsWith('.html') && !t.path.endsWith('-dark.html')
+  );
+
+  const missingByCat = {};
+  for (const entry of entries) {
+    const parts = entry.path.split('/');
+    if (parts.length !== 5) continue; // public/examples/<group>/<folder>/<num>.html
+    const key = `${parts[2]}/${parts[3]}`;
+    const catMeta = HYPERUI_CATEGORY_MAP[key];
+    if (!catMeta) continue;
+
+    const num = path.basename(entry.path, '.html');
+    const id = `hui-hyperui-${parts[2]}-${parts[3]}-${num}`.toLowerCase();
+    if (existingKeys.has(id)) continue;
+
+    if (!missingByCat[catMeta.name]) missingByCat[catMeta.name] = [];
+    missingByCat[catMeta.name].push({ path: entry.path, meta: catMeta });
+  }
+
+  let dupSkipped = 0;
+  for (const [catName, fileList] of Object.entries(missingByCat)) {
+    const targetItems = categoryCaches[catName];
+    for (let i = 0; i < fileList.length; i += CONCURRENCY) {
+      const chunk = fileList.slice(i, i + CONCURRENCY);
+      const results = await Promise.all(
+        chunk.map(async (item) => {
+          try {
+            const rawUrl = `${HYPERUI_RAW}/${item.path}`;
+            const text = await fetchUpstream(rawUrl, false);
+            return parseHyperUIFile(text, item.path, catName);
+          } catch (e) {
+            return null;
+          }
+        })
+      );
+      results.forEach((parsed) => {
+        if (!parsed) return;
+        const hash = computeContentHash(parsed.html, parsed.css);
+        if (contentHashes.has(hash)) {
+          dupSkipped++;
+          return;
+        }
+        contentHashes.add(hash);
+        existingKeys.add(parsed.id.toLowerCase());
+        targetItems.unshift(parsed);
+        added.push(parsed);
+        dirtyCategories.add(catName);
+      });
+    }
+  }
+
+  console.log(`✨ [HyperUI] Added ${added.length} new Tailwind components (SHA-256 duplicates skipped: ${dupSkipped}).`);
+  return { added, latestSha };
+}
+
+async function runSync() {
+  console.log('================================================================');
+  console.log('🚀 [UIForge Sync v2.1] Multi-Source Open-Source Synchronizer');
+  console.log('================================================================');
+
+  const syncState = loadSyncState();
+  const categoryCaches = {};
+  const existingKeys = new Set();
+  const contentHashes = new Set();
+  const dirtyCategories = new Set();
+
+  for (const meta of Object.values(CATEGORY_MAP)) {
+    const items = loadCategoryItems(meta.file, meta.name);
+    categoryCaches[meta.name] = items;
+    for (const c of items) {
+      if (c.id) existingKeys.add(String(c.id).toLowerCase());
+      if (c.friendlyId) existingKeys.add(String(c.friendlyId).toLowerCase());
+      const a = (c.author || '').trim().toLowerCase();
+      const t = (c.title || '').trim().toLowerCase();
+      if (t) {
+        existingKeys.add(`${a}_${t}`);
+        existingKeys.add(t);
+      }
+      contentHashes.add(computeContentHash(c.html, c.css));
+    }
+  }
+  console.log(`🔍 Indexed ${contentHashes.size.toLocaleString()} unique SHA-256 component hashes.`);
+
+  const gRes = await syncGalaxy(categoryCaches, existingKeys, contentHashes, dirtyCategories, syncState);
+  const hRes = await syncHyperUI(categoryCaches, existingKeys, contentHashes, dirtyCategories, syncState);
+  const allAdded = [...hRes.added, ...gRes.added];
+
+  for (const catName of dirtyCategories) {
+    const meta = Object.values(CATEGORY_MAP).find((m) => m.name === catName);
+    if (meta) {
+      saveCategoryItems(meta.file, catName, categoryCaches[catName]);
+      console.log(`💾 Saved data/${meta.file} (Total: ${categoryCaches[catName].length})`);
+    }
+  }
+
+  const grandTotal = updateManifest(categoryCaches);
+  if (allAdded.length > 0 || process.argv.includes('--refresh-seed')) {
+    updateInitialComponents(categoryCaches, allAdded);
+  }
+
   syncState.lastSync = new Date().toISOString();
-  if (latestCommitSha) syncState.lastCommitSha = latestCommitSha;
-  syncState.totalSynced = newGrandTotal;
+  if (gRes.latestSha) syncState.lastCommitSha = gRes.latestSha;
+  if (hRes.latestSha) syncState.hyperuiCommitSha = hRes.latestSha;
+  syncState.totalSynced = grandTotal;
   saveSyncState(syncState);
 
-  console.log('\n================================================================');
-  console.log(`🎉 [Sync Complete] Added ${ingestedCount} new elements! Grand Total: ${newGrandTotal.toLocaleString()}`);
+  console.log('================================================================');
+  console.log(`🎉 [Sync Complete] +${allAdded.length} new (${hRes.added.length} HyperUI, ${gRes.added.length} Galaxy). Total: ${grandTotal.toLocaleString()}`);
   console.log('================================================================');
 }
 
-// Watch mode for daemon / recurring synchronization
 if (process.argv.includes('--watch')) {
-  console.log('👀 [Sync Daemon] Running in continuous watch mode (checking hourly)...');
   runSync().then(() => {
-    setInterval(() => {
-      runSync().catch(console.error);
-    }, 60 * 60 * 1000); // Every 1 hour
+    setInterval(() => runSync().catch(console.error), 6 * 60 * 60 * 1000);
   }).catch(console.error);
 } else {
-  runSync().catch(console.error);
+  runSync().catch((err) => {
+    console.error('[Sync Fatal]', err);
+    process.exit(1);
+  });
 }
-

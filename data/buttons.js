@@ -1,11 +1,311 @@
 /**
- * UIverse.io Scraped & Synced Data - Buttons
- * Updated: 2026-11-14T15:48:12.400Z
- * Total: 1937
+ * UIForge Synced Data (Uiverse.io + HyperUI) - Buttons
+ * Updated: 2026-12-14T07:24:29.840Z
+ * Total: 1952
  */
 
 window.UIVERSE_DATA = window.UIVERSE_DATA || {};
 window.UIVERSE_DATA['Buttons'] = [
+  {
+    "id": "hui-hyperui-neobrutalism-buttons-5",
+    "friendlyId": "hyperui-neobrutalism-buttons-5",
+    "title": "Double border (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.899Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<a\n      class=\"border-2 border-black bg-white px-5 py-3 font-semibold text-black ring-2 ring-black ring-offset-2 ring-offset-yellow-300 hover:bg-yellow-200 focus:ring-2 focus:ring-yellow-300 focus:outline-hidden\"\n      href=\"#\"\n    >\n      Click Here\n    </a>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "buttons"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-buttons-4",
+    "friendlyId": "hyperui-neobrutalism-buttons-4",
+    "title": "Underlined (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.842Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<a\n      class=\"relative bg-white px-5 py-3 font-semibold text-black after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-black hover:text-white hover:after:h-full focus:ring-2 focus:ring-yellow-300 focus:outline-hidden\"\n      href=\"#\"\n    >\n      <span class=\"relative z-10\"> Click Here </span>\n    </a>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "buttons"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-buttons-3",
+    "friendlyId": "hyperui-neobrutalism-buttons-3",
+    "title": "Pressed with inset (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.857Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<a\n      class=\"border-2 border-black bg-white px-5 py-3 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:translate-1 hover:shadow-[-1px_-1px_0_0] focus:ring-2 focus:ring-yellow-300 focus:outline-hidden\"\n      href=\"#\"\n    >\n      Click Here\n    </a>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "buttons"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-buttons-2",
+    "friendlyId": "hyperui-neobrutalism-buttons-2",
+    "title": "Pressed (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.828Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<a\n      class=\"border-2 border-black bg-white px-5 py-3 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:translate-1 hover:shadow-none focus:ring-2 focus:ring-yellow-300 focus:outline-hidden\"\n      href=\"#\"\n    >\n      Click Here\n    </a>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "buttons"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-buttons-1",
+    "friendlyId": "hyperui-neobrutalism-buttons-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.832Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<a\n      class=\"border-2 border-black bg-white px-5 py-3 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:bg-yellow-200 focus:ring-2 focus:ring-yellow-300 focus:outline-hidden\"\n      href=\"#\"\n    >\n      Click Here\n    </a>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "buttons"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-buttons-5",
+    "friendlyId": "hyperui-marketing-buttons-5",
+    "title": "Quiet text and underline buttons (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.550Z",
+    "html": "<div class=\"flex flex-wrap justify-center gap-4 p-6\">\n<a\n      class=\"inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-indigo-600 underline decoration-slate-300 decoration-2 underline-offset-4 transition-colors hover:text-indigo-700 hover:decoration-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden\"\n      href=\"#\"\n    >\n      View details\n    </a>\n\n    <a\n      class=\"inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-4 focus-visible:ring-slate-200 focus-visible:outline-hidden\"\n      href=\"#\"\n    >\n      Save draft\n    </a>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "buttons"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-buttons-4",
+    "friendlyId": "hyperui-marketing-buttons-4",
+    "title": "CTA with icon bubble (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.507Z",
+    "html": "<div class=\"flex flex-wrap justify-center gap-4 p-6\">\n<a\n      class=\"group inline-flex items-center gap-4 rounded-full border border-indigo-600 bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden\"\n      href=\"#\"\n    >\n      <span>Learn more</span>\n\n      <span\n        class=\"grid size-8 shrink-0 place-items-center rounded-full bg-white/15 transition-transform group-hover:translate-x-0.5\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-4 rtl:rotate-180\"\n        >\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3\"\n          />\n        </svg>\n      </span>\n    </a>\n\n    <a\n      class=\"group inline-flex items-center gap-4 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 focus-visible:ring-4 focus-visible:ring-slate-200 focus-visible:outline-hidden\"\n      href=\"#\"\n    >\n      <span>View pricing</span>\n\n      <svg\n        aria-hidden=\"true\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        fill=\"none\"\n        viewBox=\"0 0 24 24\"\n        stroke-width=\"1.5\"\n        stroke=\"currentColor\"\n        class=\"size-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-slate-600 rtl:rotate-180\"\n      >\n        <path\n          stroke-linecap=\"round\"\n          stroke-linejoin=\"round\"\n          d=\"M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3\"\n        />\n      </svg>\n    </a>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "buttons"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-buttons-3",
+    "friendlyId": "hyperui-marketing-buttons-3",
+    "title": "Icon only, solid and bordered (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.379Z",
+    "html": "<div class=\"flex flex-wrap justify-center gap-4 p-6\">\n<a\n      class=\"inline-flex size-12 items-center justify-center rounded-full border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden\"\n      href=\"#\"\n    >\n      <span class=\"sr-only\">Add to cart</span>\n\n      <svg\n        aria-hidden=\"true\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        fill=\"none\"\n        viewBox=\"0 0 24 24\"\n        stroke-width=\"1.5\"\n        stroke=\"currentColor\"\n        class=\"size-5\"\n      >\n        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 4.5v15m7.5-7.5h-15\" />\n      </svg>\n    </a>\n\n    <a\n      class=\"inline-flex size-12 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 shadow-sm transition-colors hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 focus-visible:ring-4 focus-visible:ring-slate-200 focus-visible:outline-hidden\"\n      href=\"#\"\n    >\n      <span class=\"sr-only\">Add to cart</span>\n\n      <svg\n        aria-hidden=\"true\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        fill=\"none\"\n        viewBox=\"0 0 24 24\"\n        stroke-width=\"1.5\"\n        stroke=\"currentColor\"\n        class=\"size-5\"\n      >\n        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 4.5v15m7.5-7.5h-15\" />\n      </svg>\n    </a>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "buttons"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-buttons-2",
+    "friendlyId": "hyperui-marketing-buttons-2",
+    "title": "Solid and bordered with icon (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.492Z",
+    "html": "<div class=\"flex flex-wrap justify-center gap-4 p-6\">\n<a\n      class=\"inline-flex items-center gap-2 rounded-full border border-indigo-600 bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden\"\n      href=\"#\"\n    >\n      <span>Start free</span>\n\n      <svg\n        aria-hidden=\"true\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        fill=\"none\"\n        viewBox=\"0 0 24 24\"\n        stroke-width=\"1.5\"\n        stroke=\"currentColor\"\n        class=\"size-4 rtl:rotate-180\"\n      >\n        <path\n          stroke-linecap=\"round\"\n          stroke-linejoin=\"round\"\n          d=\"M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3\"\n        />\n      </svg>\n    </a>\n\n    <a\n      class=\"inline-flex items-center gap-2 rounded-full border border-indigo-600 px-6 py-3 text-sm font-semibold text-indigo-600 transition-colors hover:bg-indigo-50 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden\"\n      href=\"#\"\n    >\n      <svg\n        aria-hidden=\"true\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        fill=\"none\"\n        viewBox=\"0 0 24 24\"\n        stroke-width=\"1.5\"\n        stroke=\"currentColor\"\n        class=\"size-4 rtl:rotate-180\"\n      >\n        <path\n          stroke-linecap=\"round\"\n          stroke-linejoin=\"round\"\n          d=\"M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3\"\n        />\n      </svg>\n\n      <span>See options</span>\n    </a>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "buttons"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-buttons-1",
+    "friendlyId": "hyperui-marketing-buttons-1",
+    "title": "Solid and bordered (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.408Z",
+    "html": "<div class=\"flex flex-wrap justify-center gap-4 p-6\">\n<a\n      class=\"inline-flex items-center justify-center rounded-full border border-indigo-600 bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden\"\n      href=\"#\"\n    >\n      Get started\n    </a>\n\n    <a\n      class=\"inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 focus-visible:ring-4 focus-visible:ring-slate-200 focus-visible:outline-hidden\"\n      href=\"#\"\n    >\n      Learn more\n    </a>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "buttons"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-button-groups-5",
+    "friendlyId": "hyperui-application-button-groups-5",
+    "title": "Layouts without space (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.520Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<div class=\"inline-flex\">\n      <button\n        class=\"rounded-s-sm border border-gray-200 p-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n        aria-label=\"Grid view\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-5\"\n        >\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z\"\n          />\n        </svg>\n      </button>\n\n      <button\n        class=\"-ms-px rounded-e-sm border border-gray-200 p-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n        aria-label=\"List view\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-5\"\n        >\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z\"\n          />\n        </svg>\n      </button>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "button-groups"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-button-groups-4",
+    "friendlyId": "hyperui-application-button-groups-4",
+    "title": "Layouts (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.391Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<div class=\"inline-flex gap-2\">\n      <button\n        class=\"rounded-sm border border-gray-200 p-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n        aria-label=\"Grid view\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-5\"\n        >\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z\"\n          />\n        </svg>\n      </button>\n\n      <button\n        class=\"rounded-sm border border-gray-200 p-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n        aria-label=\"List view\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-5\"\n        >\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z\"\n          />\n        </svg>\n      </button>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "button-groups"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-button-groups-3",
+    "friendlyId": "hyperui-application-button-groups-3",
+    "title": "Main and secondary (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.404Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<div class=\"inline-flex\">\n      <button\n        class=\"rounded-s-sm border border-gray-200 px-4 py-2 font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n      >\n        Edit\n      </button>\n\n      <button\n        class=\"-ms-px rounded-e-sm border border-gray-200 px-3 py-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n        aria-label=\"View\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-5\"\n        >\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z\"\n          />\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z\"\n          />\n        </svg>\n      </button>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "button-groups"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-button-groups-2",
+    "friendlyId": "hyperui-application-button-groups-2",
+    "title": "Icons (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.409Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<div class=\"inline-flex\">\n      <button\n        class=\"rounded-s-sm border border-gray-200 px-3 py-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n        aria-label=\"View\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-5\"\n        >\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z\"\n          />\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z\"\n          />\n        </svg>\n      </button>\n\n      <button\n        class=\"-ms-px border border-gray-200 px-3 py-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n        aria-label=\"Edit\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-5\"\n        >\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125\"\n          />\n        </svg>\n      </button>\n\n      <button\n        class=\"-ms-px rounded-e-sm border border-gray-200 px-3 py-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n        aria-label=\"Delete\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-5\"\n        >\n          <path\n            stroke-linecap=\"round\"\n            stroke-linejoin=\"round\"\n            d=\"m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0\"\n          />\n        </svg>\n      </button>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "button-groups"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-button-groups-1",
+    "friendlyId": "hyperui-application-button-groups-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Buttons",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:24.438Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<div class=\"inline-flex\">\n      <button\n        class=\"rounded-s-sm border border-gray-200 px-3 py-2 font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n      >\n        View\n      </button>\n\n      <button\n        class=\"-ms-px border border-gray-200 px-3 py-2 font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n      >\n        Edit\n      </button>\n\n      <button\n        class=\"-ms-px rounded-e-sm border border-gray-200 px-3 py-2 font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:z-10 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white focus:outline-hidden disabled:pointer-events-auto disabled:opacity-50\"\n      >\n        Delete\n      </button>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "button-groups"
+    ],
+    "source": "markmead/hyperui"
+  },
   {
     "id": "uiv-495458",
     "title": "Popout Cards Button",

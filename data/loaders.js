@@ -1,11 +1,291 @@
 /**
- * UIverse.io Scraped & Synced Data - Loaders
- * Updated: 2026-11-14T15:48:41.461Z
- * Total: 1093
+ * UIForge Synced Data (Uiverse.io + HyperUI) - Loaders
+ * Updated: 2026-12-14T07:24:29.919Z
+ * Total: 1107
  */
 
 window.UIVERSE_DATA = window.UIVERSE_DATA || {};
 window.UIVERSE_DATA['Loaders'] = [
+  {
+    "id": "hui-hyperui-neobrutalism-progress-bars-3",
+    "friendlyId": "hyperui-neobrutalism-progress-bars-3",
+    "title": "Status (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.528Z",
+    "html": "<div class=\"mx-auto max-w-md p-6\">\n<div\n      role=\"progressbar\"\n      aria-valuenow=\"75\"\n      aria-valuemin=\"0\"\n      aria-valuemax=\"100\"\n      aria-labelledby=\"UpdatingLabel\"\n    >\n      <div class=\"flex justify-between gap-4 text-black\">\n        <span id=\"UpdatingLabel\" class=\"text-sm font-semibold\">Updating</span>\n\n        <span class=\"text-sm font-semibold\">75%</span>\n      </div>\n\n      <div class=\"mt-2 w-full border-2 border-black bg-white p-1 shadow-[2px_2px_0_0] shadow-black\">\n        <div class=\"h-3 bg-green-600\" style=\"width: 75%\"></div>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "progress-bars"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-progress-bars-2",
+    "friendlyId": "hyperui-neobrutalism-progress-bars-2",
+    "title": "Striped (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.531Z",
+    "html": "<div class=\"mx-auto max-w-md p-6\">\n<div\n      role=\"progressbar\"\n      aria-valuenow=\"25\"\n      aria-valuemin=\"0\"\n      aria-valuemax=\"100\"\n      aria-label=\"Progress\"\n    >\n      <div class=\"w-full border-2 border-black bg-white p-1 shadow-[2px_2px_0_0] shadow-black\">\n        <div\n          class=\"h-3 bg-[repeating-linear-gradient(45deg,var(--tw-gradient-from)_0,var(--tw-gradient-from)_10px,var(--tw-gradient-to)_10px,var(--tw-gradient-to)_20px)] from-yellow-400 to-yellow-500\"\n          style=\"width: 25%\"\n        ></div>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "progress-bars"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-progress-bars-1",
+    "friendlyId": "hyperui-neobrutalism-progress-bars-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.544Z",
+    "html": "<div class=\"mx-auto max-w-md p-6\">\n<div\n      role=\"progressbar\"\n      aria-valuenow=\"25\"\n      aria-valuemin=\"0\"\n      aria-valuemax=\"100\"\n      aria-label=\"Progress\"\n    >\n      <div class=\"w-full border-2 border-black bg-white p-1 shadow-[2px_2px_0_0] shadow-black\">\n        <div class=\"h-3 bg-black\" style=\"width: 25%\"></div>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "progress-bars"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-progress-bars-4",
+    "friendlyId": "hyperui-application-progress-bars-4",
+    "title": "Circular progress (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.563Z",
+    "html": "<div class=\"mx-auto flex max-w-3xl flex-wrap gap-8 p-6\">\n<div class=\"text-center\">\n      <div\n        class=\"relative mx-auto size-32\"\n        role=\"progressbar\"\n        aria-valuenow=\"25\"\n        aria-valuemin=\"0\"\n        aria-valuemax=\"100\"\n        aria-labelledby=\"LoadingCircleLabel\"\n      >\n        <svg class=\"size-full\" viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n          <circle\n            cx=\"50\"\n            cy=\"50\"\n            r=\"45\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            stroke-width=\"8\"\n            class=\"text-gray-200\"\n          />\n\n          <circle\n            cx=\"50\"\n            cy=\"50\"\n            r=\"45\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            stroke-width=\"8\"\n            stroke-dasharray=\"70.7 282.7\"\n            stroke-linecap=\"round\"\n            class=\"origin-center text-blue-600\"\n            style=\"transform: rotate(-90deg)\"\n          />\n        </svg>\n\n        <div class=\"absolute inset-0 grid place-content-center\">\n          <span class=\"text-xl font-semibold text-gray-900\">25%</span>\n        </div>\n      </div>\n\n      <p id=\"LoadingCircleLabel\" class=\"mt-2 text-sm text-gray-700\">Loading</p>\n    </div>\n\n    <div class=\"text-center\">\n      <div\n        class=\"relative mx-auto size-32\"\n        role=\"progressbar\"\n        aria-valuenow=\"75\"\n        aria-valuemin=\"0\"\n        aria-valuemax=\"100\"\n        aria-labelledby=\"NearlyDoneCircleLabel\"\n      >\n        <svg class=\"size-full\" viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n          <circle\n            cx=\"50\"\n            cy=\"50\"\n            r=\"45\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            stroke-width=\"8\"\n            class=\"text-gray-200\"\n          />\n\n          <circle\n            cx=\"50\"\n            cy=\"50\"\n            r=\"45\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            stroke-width=\"8\"\n            stroke-dasharray=\"212.1 282.7\"\n            stroke-linecap=\"round\"\n            class=\"origin-center text-green-600\"\n            style=\"transform: rotate(-90deg)\"\n          />\n        </svg>\n\n        <div class=\"absolute inset-0 grid place-content-center\">\n          <span class=\"text-xl font-semibold text-gray-900\">75%</span>\n        </div>\n      </div>\n\n      <p id=\"NearlyDoneCircleLabel\" class=\"mt-2 text-sm text-gray-700\">Nearly done</p>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "progress-bars"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-progress-bars-3",
+    "friendlyId": "hyperui-application-progress-bars-3",
+    "title": "Compact with metadata (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.268Z",
+    "html": "<div class=\"mx-auto max-w-md space-y-6 p-6\">\n<div\n      role=\"progressbar\"\n      aria-valuenow=\"25\"\n      aria-valuemin=\"0\"\n      aria-valuemax=\"100\"\n      aria-labelledby=\"DownloadLabel\"\n    >\n      <p id=\"DownloadLabel\" class=\"text-xs font-medium tracking-wide text-gray-700 uppercase\">\n        Download\n      </p>\n\n      <div class=\"mt-2 h-1 w-full bg-gray-200\">\n        <div class=\"h-full bg-blue-600\" style=\"width: 25%\"></div>\n      </div>\n\n      <p class=\"mt-2 text-xs text-gray-700\">1.2 of 3.8 MB</p>\n    </div>\n\n    <div\n      role=\"progressbar\"\n      aria-valuenow=\"75\"\n      aria-valuemin=\"0\"\n      aria-valuemax=\"100\"\n      aria-labelledby=\"FileConversionLabel\"\n    >\n      <p id=\"FileConversionLabel\" class=\"text-xs font-medium tracking-wide text-gray-700 uppercase\">\n        File Conversion\n      </p>\n\n      <div class=\"mt-2 h-1 w-full bg-gray-200\">\n        <div class=\"h-full bg-blue-600\" style=\"width: 75%\"></div>\n      </div>\n\n      <p class=\"mt-2 text-xs text-gray-700\">3/4 files done</p>\n    </div>\n\n    <div\n      role=\"progressbar\"\n      aria-valuenow=\"100\"\n      aria-valuemin=\"0\"\n      aria-valuemax=\"100\"\n      aria-labelledby=\"FileSyncLabel\"\n    >\n      <p id=\"FileSyncLabel\" class=\"text-xs font-medium tracking-wide text-gray-700 uppercase\">\n        File Sync\n      </p>\n\n      <div class=\"mt-2 h-1 w-full bg-gray-200\">\n        <div class=\"h-full bg-green-600\" style=\"width: 100%\"></div>\n      </div>\n\n      <p class=\"mt-2 text-xs text-gray-700\">Completed</p>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "progress-bars"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-progress-bars-2",
+    "friendlyId": "hyperui-application-progress-bars-2",
+    "title": "With labels and status colors (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.223Z",
+    "html": "<div class=\"mx-auto max-w-md space-y-6 p-6\">\n<div\n      role=\"progressbar\"\n      aria-valuenow=\"25\"\n      aria-valuemin=\"0\"\n      aria-valuemax=\"100\"\n      aria-labelledby=\"UpdatingLabel\"\n    >\n      <div class=\"flex justify-between gap-4\">\n        <span id=\"UpdatingLabel\" class=\"text-sm font-medium text-gray-900\">Updating</span>\n\n        <span class=\"text-sm font-medium text-gray-900\">25%</span>\n      </div>\n\n      <div class=\"mt-2 h-2 w-full rounded-full bg-gray-200\">\n        <div class=\"h-full rounded-full bg-blue-600\" style=\"width: 25%\"></div>\n      </div>\n    </div>\n\n    <div\n      role=\"progressbar\"\n      aria-valuenow=\"100\"\n      aria-valuemin=\"0\"\n      aria-valuemax=\"100\"\n      aria-labelledby=\"DownloadingLabel\"\n    >\n      <div class=\"flex justify-between gap-4\">\n        <span id=\"DownloadingLabel\" class=\"text-sm font-medium text-gray-900\">Downloading</span>\n\n        <span class=\"text-sm font-medium text-gray-900\">100%</span>\n      </div>\n\n      <div class=\"mt-2 h-2 w-full rounded-full bg-gray-200\">\n        <div class=\"h-full rounded-full bg-green-600\" style=\"width: 100%\"></div>\n      </div>\n    </div>\n\n    <div\n      role=\"progressbar\"\n      aria-valuenow=\"50\"\n      aria-valuemin=\"0\"\n      aria-valuemax=\"100\"\n      aria-labelledby=\"LoadingLabel\"\n    >\n      <div class=\"flex justify-between gap-4\">\n        <span id=\"LoadingLabel\" class=\"text-sm font-medium text-gray-900\">Loading</span>\n\n        <span class=\"text-sm font-medium text-gray-900\">50%</span>\n      </div>\n\n      <div class=\"mt-2 h-2 w-full rounded-full bg-gray-200\">\n        <div class=\"h-full rounded-full bg-gray-600\" style=\"width: 50%\"></div>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "progress-bars"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-progress-bars-1",
+    "friendlyId": "hyperui-application-progress-bars-1",
+    "title": "Basic (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.178Z",
+    "html": "<div class=\"mx-auto max-w-md p-6\">\n<div\n      role=\"progressbar\"\n      aria-valuenow=\"25\"\n      aria-valuemin=\"0\"\n      aria-valuemax=\"100\"\n      aria-label=\"Progress\"\n    >\n      <p class=\"text-sm font-medium text-gray-900\">25%</p>\n\n      <div class=\"mt-2 h-2 w-full rounded-full bg-gray-200\">\n        <div class=\"h-full rounded-full bg-blue-600\" style=\"width: 25%\"></div>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "progress-bars"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-loaders-7",
+    "friendlyId": "hyperui-application-loaders-7",
+    "title": "Dots bounce (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.247Z",
+    "html": "<div class=\"flex min-h-screen items-center justify-center p-6\">\n<div class=\"flex gap-2\" role=\"status\" aria-label=\"Loading\">\n      <span class=\"size-3 animate-bounce rounded-full bg-indigo-600\" aria-hidden=\"true\"></span>\n      <span\n        class=\"size-3 animate-bounce rounded-full bg-indigo-600 [animation-delay:0.2s]\"\n        aria-hidden=\"true\"\n      ></span>\n      <span\n        class=\"size-3 animate-bounce rounded-full bg-indigo-600 [animation-delay:0.4s]\"\n        aria-hidden=\"true\"\n      ></span>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "loaders"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-loaders-6",
+    "friendlyId": "hyperui-application-loaders-6",
+    "title": "Dots ping (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.182Z",
+    "html": "<div class=\"flex min-h-screen items-center justify-center p-6\">\n<div class=\"flex gap-2\" role=\"status\" aria-label=\"Loading\">\n      <span class=\"size-3 animate-ping rounded-full bg-indigo-600\" aria-hidden=\"true\"></span>\n      <span\n        class=\"size-3 animate-ping rounded-full bg-indigo-600 [animation-delay:0.2s]\"\n        aria-hidden=\"true\"\n      ></span>\n      <span\n        class=\"size-3 animate-ping rounded-full bg-indigo-600 [animation-delay:0.4s]\"\n        aria-hidden=\"true\"\n      ></span>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "loaders"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-loaders-5",
+    "friendlyId": "hyperui-application-loaders-5",
+    "title": "Dots pulse (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.226Z",
+    "html": "<div class=\"flex min-h-screen items-center justify-center p-6\">\n<div class=\"flex gap-2\" role=\"status\" aria-label=\"Loading\">\n      <span class=\"size-3 animate-pulse rounded-full bg-indigo-600\" aria-hidden=\"true\"></span>\n      <span\n        class=\"size-3 animate-pulse rounded-full bg-indigo-600 [animation-delay:0.2s]\"\n        aria-hidden=\"true\"\n      ></span>\n      <span\n        class=\"size-3 animate-pulse rounded-full bg-indigo-600 [animation-delay:0.4s]\"\n        aria-hidden=\"true\"\n      ></span>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "loaders"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-loaders-4",
+    "friendlyId": "hyperui-application-loaders-4",
+    "title": "Progress bar (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.205Z",
+    "html": "<div class=\"flex min-h-screen items-center justify-center p-6\">\n<div class=\"w-full max-w-sm\" role=\"status\">\n      <div class=\"h-2 overflow-hidden rounded-full bg-gray-200\">\n        <div class=\"h-full w-[80%] animate-pulse bg-indigo-600\"></div>\n      </div>\n\n      <p class=\"mt-4 text-center font-medium text-gray-700\">Loading...</p>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "loaders"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-loaders-3",
+    "friendlyId": "hyperui-application-loaders-3",
+    "title": "Spinner inline (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.186Z",
+    "html": "<div class=\"flex min-h-screen items-center justify-center p-6\">\n<div class=\"inline-flex items-center gap-3\" role=\"status\">\n      <svg\n        class=\"size-6 animate-spin text-indigo-600\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        fill=\"none\"\n        viewBox=\"0 0 24 24\"\n        aria-hidden=\"true\"\n      >\n        <circle\n          class=\"opacity-25\"\n          cx=\"12\"\n          cy=\"12\"\n          r=\"10\"\n          stroke=\"currentColor\"\n          stroke-width=\"4\"\n        ></circle>\n\n        <path\n          class=\"opacity-75\"\n          fill=\"currentColor\"\n          d=\"M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z\"\n        ></path>\n      </svg>\n\n      <p class=\"font-medium text-gray-700\">Loading...</p>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "loaders"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-loaders-2",
+    "friendlyId": "hyperui-application-loaders-2",
+    "title": "Spinner with text (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.184Z",
+    "html": "<div class=\"flex min-h-screen items-center justify-center p-6\">\n<div class=\"text-center\" role=\"status\">\n      <svg\n        class=\"mx-auto size-8 animate-spin text-indigo-600\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        fill=\"none\"\n        viewBox=\"0 0 24 24\"\n        aria-hidden=\"true\"\n      >\n        <circle\n          class=\"opacity-25\"\n          cx=\"12\"\n          cy=\"12\"\n          r=\"10\"\n          stroke=\"currentColor\"\n          stroke-width=\"4\"\n        ></circle>\n\n        <path\n          class=\"opacity-75\"\n          fill=\"currentColor\"\n          d=\"M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z\"\n        ></path>\n      </svg>\n\n      <p class=\"mt-4 font-medium text-gray-700\">Loading...</p>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "loaders"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-loaders-1",
+    "friendlyId": "hyperui-application-loaders-1",
+    "title": "Spinner (HyperUI)",
+    "author": "hyperui",
+    "category": "Loaders",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:27.182Z",
+    "html": "<div class=\"flex min-h-screen items-center justify-center p-6\">\n<div role=\"status\" aria-label=\"Loading\">\n      <svg\n        class=\"mx-auto size-8 animate-spin text-indigo-600\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        fill=\"none\"\n        viewBox=\"0 0 24 24\"\n        aria-hidden=\"true\"\n      >\n        <circle\n          class=\"opacity-25\"\n          cx=\"12\"\n          cy=\"12\"\n          r=\"10\"\n          stroke=\"currentColor\"\n          stroke-width=\"4\"\n        ></circle>\n\n        <path\n          class=\"opacity-75\"\n          fill=\"currentColor\"\n          d=\"M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z\"\n        ></path>\n      </svg>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "loaders"
+    ],
+    "source": "markmead/hyperui"
+  },
   {
     "id": "uiv-685236",
     "title": "real ball animation",

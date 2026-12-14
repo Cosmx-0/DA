@@ -1,11 +1,311 @@
 /**
- * UIverse.io Scraped & Synced Data - Notifications
- * Updated: 2026-11-14T15:48:25.378Z
- * Total: 23
+ * UIForge Synced Data (Uiverse.io + HyperUI) - Notifications
+ * Updated: 2026-12-14T07:24:29.950Z
+ * Total: 38
  */
 
 window.UIVERSE_DATA = window.UIVERSE_DATA || {};
 window.UIVERSE_DATA['Notifications'] = [
+  {
+    "id": "hui-hyperui-neobrutalism-alerts-3",
+    "friendlyId": "hyperui-neobrutalism-alerts-3",
+    "title": "Error (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.511Z",
+    "html": "<div class=\"mx-auto max-w-md p-6\">\n<div\n      role=\"alert\"\n      class=\"border-2 bg-red-100 p-4 text-red-900 shadow-[4px_4px_0_0] shadow-black\"\n    >\n      <div class=\"flex items-start gap-3\">\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          viewBox=\"0 0 16 16\"\n          fill=\"currentColor\"\n          class=\"mt-0.5 size-4\"\n        >\n          <path\n            fill-rule=\"evenodd\"\n            d=\"M6.701 2.25c.577-1 2.02-1 2.598 0l5.196 9a1.5 1.5 0 0 1-1.299 2.25H2.804a1.5 1.5 0 0 1-1.3-2.25l5.197-9ZM8 4a.75.75 0 0 1 .75.75v3a.75.75 0 1 1-1.5 0v-3A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z\"\n            clip-rule=\"evenodd\"\n          />\n        </svg>\n\n        <strong class=\"block flex-1 leading-tight font-semibold\">\n          <span class=\"sr-only\">Error: </span>\n          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, eos!\n        </strong>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "alerts"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-alerts-2",
+    "friendlyId": "hyperui-neobrutalism-alerts-2",
+    "title": "Success (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.477Z",
+    "html": "<div class=\"mx-auto max-w-md p-6\">\n<div\n      role=\"alert\"\n      class=\"border-2 bg-green-100 p-4 text-green-900 shadow-[4px_4px_0_0] shadow-black\"\n    >\n      <div class=\"flex items-start gap-3\">\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          viewBox=\"0 0 16 16\"\n          fill=\"currentColor\"\n          class=\"mt-0.5 size-4\"\n        >\n          <path\n            fill-rule=\"evenodd\"\n            d=\"M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm3.844-8.791a.75.75 0 0 0-1.188-.918l-3.7 4.79-1.649-1.833a.75.75 0 1 0-1.114 1.004l2.25 2.5a.75.75 0 0 0 1.15-.043l4.25-5.5Z\"\n            clip-rule=\"evenodd\"\n          />\n        </svg>\n\n        <strong class=\"block flex-1 leading-tight font-semibold\">\n          <span class=\"sr-only\">Success: </span>\n          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, eos!\n        </strong>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "alerts"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-alerts-1",
+    "friendlyId": "hyperui-neobrutalism-alerts-1",
+    "title": "Info (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.477Z",
+    "html": "<div class=\"mx-auto max-w-md p-6\">\n<div\n      role=\"alert\"\n      class=\"border-2 bg-blue-100 p-4 text-blue-900 shadow-[4px_4px_0_0] shadow-black\"\n    >\n      <div class=\"flex items-start gap-3\">\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          viewBox=\"0 0 16 16\"\n          fill=\"currentColor\"\n          class=\"mt-0.5 size-4\"\n        >\n          <path\n            fill-rule=\"evenodd\"\n            d=\"M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0ZM9 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6.75 8a.75.75 0 0 0 0 1.5h.75v1.75a.75.75 0 0 0 1.5 0v-2.5A.75.75 0 0 0 8.25 8h-1.5Z\"\n            clip-rule=\"evenodd\"\n          />\n        </svg>\n\n        <strong class=\"block flex-1 leading-tight font-semibold\">\n          <span class=\"sr-only\">Info: </span>\n          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, eos!\n        </strong>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "alerts"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-announcements-6",
+    "friendlyId": "hyperui-marketing-announcements-6",
+    "title": "Pill (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.474Z",
+    "html": "<div class=\"flex justify-center p-6\">\n      <a\n        href=\"#\"\n        class=\"inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-sm text-indigo-900 ring-1 ring-indigo-600/20 ring-inset hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600\"\n      >\n        <span class=\"rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-medium text-white\"\n          >New</span\n        >\n        Invoicing now supports 12 currencies\n      </a>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "announcements"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-announcements-5",
+    "friendlyId": "hyperui-marketing-announcements-5",
+    "title": "Sale countdown (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.497Z",
+    "html": "<div data-announcement class=\"bg-gray-950 px-4 py-3 text-white\">\n      <div\n        class=\"mx-auto flex max-w-3xl flex-col items-center justify-center gap-2 text-center text-sm sm:flex-row sm:gap-4\"\n      >\n        <p>\n          <span class=\"font-semibold\">Black Friday:</span> 30% off everything, ends Sunday at\n          midnight.\n        </p>\n        <a\n          href=\"#\"\n          class=\"shrink-0 rounded-full bg-white px-3.5 py-1.5 font-medium text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white\"\n          >Shop now</a\n        >\n      </div>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "announcements"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-announcements-4",
+    "friendlyId": "hyperui-marketing-announcements-4",
+    "title": "Floating card (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.176Z",
+    "html": "<div data-announcement class=\"fixed inset-x-4 bottom-4 sm:start-auto sm:w-80\">\n      <div class=\"rounded-xl bg-white p-4 text-gray-900 shadow-lg ring-1 ring-gray-950/10\">\n        <div class=\"flex items-start justify-between gap-3\">\n          <div>\n            <p class=\"text-sm font-medium\">New: shared dashboards</p>\n            <p class=\"mt-1 text-sm text-gray-600\">\n              Invite clients to view live reports without a login.\n            </p>\n          </div>\n          <button\n            type=\"button\"\n            data-dismiss\n            class=\"-m-1.5 shrink-0 rounded-md p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600\"\n          >\n            <span class=\"sr-only\">Dismiss announcement</span>\n            <svg\n              aria-hidden=\"true\"\n              xmlns=\"http://www.w3.org/2000/svg\"\n              fill=\"none\"\n              viewBox=\"0 0 24 24\"\n              stroke-width=\"1.5\"\n              stroke=\"currentColor\"\n              class=\"size-5\"\n            >\n              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 18 18 6M6 6l12 12\" />\n            </svg>\n          </button>\n        </div>\n        <a\n          href=\"#\"\n          class=\"mt-1.5 inline-block py-1.5 text-sm font-medium text-indigo-600 underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600\"\n          >Try shared dashboards</a\n        >\n      </div>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "announcements"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-announcements-3",
+    "friendlyId": "hyperui-marketing-announcements-3",
+    "title": "Fixed bottom (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.164Z",
+    "html": "<div\n      data-announcement\n      class=\"fixed inset-x-0 bottom-0 flex items-center gap-4 border-t border-gray-200 bg-white px-4 py-3 text-gray-900\"\n    >\n      <p class=\"flex-1 text-sm text-pretty\">\n        We've updated our terms of service. They take effect on 1 March.\n        <a\n          href=\"#\"\n          class=\"font-medium text-indigo-600 underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600\"\n          >Read the changes</a\n        >\n      </p>\n      <button\n        type=\"button\"\n        data-dismiss\n        class=\"shrink-0 rounded-lg bg-gray-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n      >\n        Got it\n      </button>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "announcements"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-announcements-2",
+    "friendlyId": "hyperui-marketing-announcements-2",
+    "title": "With dismiss (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.108Z",
+    "html": "<div data-announcement class=\"flex items-center gap-4 bg-indigo-600 px-4 py-2.5 text-white\">\n      <p class=\"flex-1 ps-6 text-center text-sm\">\n        Reports now export to PDF.\n        <a\n          href=\"#\"\n          class=\"font-medium underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white\"\n          >See what's new</a\n        >\n      </p>\n      <button\n        type=\"button\"\n        data-dismiss\n        class=\"-m-1.5 shrink-0 rounded-md p-1.5 hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white\"\n      >\n        <span class=\"sr-only\">Dismiss announcement</span>\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-5\"\n        >\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 18 18 6M6 6l12 12\" />\n        </svg>\n      </button>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "announcements"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-marketing-announcements-1",
+    "friendlyId": "hyperui-marketing-announcements-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.160Z",
+    "html": "<div data-announcement class=\"bg-indigo-600 px-4 py-2.5 text-white\">\n      <p class=\"text-center text-sm\">\n        Spring sale: 20% off annual plans until 31 March.\n        <a\n          href=\"#\"\n          class=\"font-medium underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white\"\n          >Shop the sale</a\n        >\n      </p>\n    </div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "marketing",
+      "announcements"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-toasts-6",
+    "friendlyId": "hyperui-application-toasts-6",
+    "title": "Standout (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.143Z",
+    "html": "<div class=\"ml-auto max-w-md p-6\">\n<div\n      data-toast\n      role=\"status\"\n      class=\"flex items-center gap-3 overflow-hidden rounded-xl bg-gray-950 py-3 pr-3 pl-4 text-white shadow-xl ring-1 ring-white/10\"\n    >\n      <p data-message class=\"min-w-0 flex-1 text-sm font-medium\">Conversation archived</p>\n      <button\n        type=\"button\"\n        data-undo\n        class=\"rounded-md px-2 py-1 text-sm font-semibold text-sky-300 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white\"\n      >\n        Undo\n      </button>\n      <button\n        type=\"button\"\n        data-dismiss\n        class=\"-m-1 shrink-0 rounded-md p-1 text-gray-400 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white\"\n      >\n        <span class=\"sr-only\">Dismiss</span>\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-5\"\n        >\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 18 18 6M6 6l12 12\" />\n        </svg>\n      </button>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "toasts"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-toasts-5",
+    "friendlyId": "hyperui-application-toasts-5",
+    "title": "Upload progress (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.193Z",
+    "html": "<div class=\"ml-auto max-w-md p-6\">\n<div\n      data-toast\n      role=\"status\"\n      class=\"overflow-hidden rounded-xl bg-white p-4 shadow-xl ring-1 ring-gray-950/10\"\n    >\n      <div class=\"flex items-start gap-3\">\n        <span\n          class=\"flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 ring-1 ring-blue-600/20 ring-inset\"\n          ><svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            fill=\"none\"\n            viewBox=\"0 0 24 24\"\n            stroke-width=\"1.5\"\n            stroke=\"currentColor\"\n            class=\"size-5\"\n          >\n            <path\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              d=\"M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5\"\n            /></svg\n        ></span>\n        <div class=\"min-w-0 flex-1\">\n          <div class=\"flex items-baseline justify-between gap-3\">\n            <p data-title class=\"truncate text-sm font-semibold text-gray-900\">brand-kit.zip</p>\n            <p data-percent class=\"shrink-0 text-sm text-gray-600 tabular-nums\">12%</p>\n          </div>\n          <div\n            data-bar\n            role=\"progressbar\"\n            aria-label=\"Upload progress\"\n            aria-valuemin=\"0\"\n            aria-valuemax=\"100\"\n            aria-valuenow=\"12\"\n            class=\"mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100\"\n          >\n            <div\n              data-fill\n              class=\"h-full w-[12%] rounded-full bg-blue-600 transition-[width] duration-500 ease-out motion-reduce:transition-none\"\n            ></div>\n          </div>\n          <p data-detail class=\"mt-2 text-sm text-gray-600 tabular-nums\">3 MB of 28 MB</p>\n        </div>\n        <button\n          type=\"button\"\n          data-dismiss\n          data-action\n          class=\"-my-0.5 shrink-0 rounded-md px-2 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n        >\n          Cancel\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "toasts"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-toasts-4",
+    "friendlyId": "hyperui-application-toasts-4",
+    "title": "Message with avatar (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.116Z",
+    "html": "<div class=\"ml-auto max-w-md p-6\">\n<div\n      data-toast\n      role=\"status\"\n      class=\"overflow-hidden rounded-xl bg-white p-4 shadow-xl ring-1 ring-gray-950/10\"\n    >\n      <div class=\"flex items-start gap-3\">\n        <img\n          alt=\"\"\n          src=\"https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=96&q=80\"\n          class=\"size-10 shrink-0 rounded-full object-cover\"\n        />\n        <div class=\"min-w-0 flex-1\">\n          <p class=\"text-sm font-semibold text-gray-900\">\n            Amara Okafor <span class=\"font-normal text-gray-500\">commented</span>\n          </p>\n          <p class=\"mt-1 text-sm text-gray-600\">\n            \"Pricing page looks great. Can we move the FAQ above the footer?\"\n          </p>\n          <div data-actions class=\"mt-3 flex gap-2\">\n            <button\n              type=\"button\"\n              data-reply\n              class=\"rounded-md bg-gray-900 px-2.5 py-1.5 text-sm/none font-medium text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n            >\n              Reply\n            </button>\n            <button\n              type=\"button\"\n              data-dismiss\n              class=\"rounded-md px-2.5 py-1.5 text-sm/none font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n            >\n              Mark as read\n            </button>\n          </div>\n          <form data-reply-form hidden class=\"mt-3 flex gap-2\">\n            <label class=\"sr-only\" for=\"toast-reply\">Reply to Amara</label>\n            <input\n              id=\"toast-reply\"\n              type=\"text\"\n              required\n              placeholder=\"Write a reply\"\n              class=\"min-w-0 flex-1 rounded-md border-0 px-2.5 py-1.5 text-sm text-gray-900 ring-1 ring-gray-300 ring-inset placeholder:text-gray-400 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-900\"\n            />\n            <button\n              type=\"submit\"\n              class=\"rounded-md bg-gray-900 px-2.5 py-1.5 text-sm/none font-medium text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n            >\n              Send\n            </button>\n          </form>\n        </div>\n        <button\n          type=\"button\"\n          data-dismiss\n          class=\"-m-1 shrink-0 rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n        >\n          <span class=\"sr-only\">Dismiss</span>\n          <svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            fill=\"none\"\n            viewBox=\"0 0 24 24\"\n            stroke-width=\"1.5\"\n            stroke=\"currentColor\"\n            class=\"size-5\"\n          >\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 18 18 6M6 6l12 12\" />\n          </svg>\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "toasts"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-toasts-3",
+    "friendlyId": "hyperui-application-toasts-3",
+    "title": "Warning with usage (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.154Z",
+    "html": "<div class=\"ml-auto max-w-md p-6\">\n<div\n      data-toast\n      role=\"status\"\n      class=\"overflow-hidden rounded-xl bg-white p-4 shadow-xl ring-1 ring-gray-950/10\"\n    >\n      <div class=\"flex items-start gap-3\">\n        <span\n          class=\"flex size-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 ring-1 ring-amber-600/20 ring-inset\"\n          ><svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            fill=\"none\"\n            viewBox=\"0 0 24 24\"\n            stroke-width=\"1.5\"\n            stroke=\"currentColor\"\n            class=\"size-5\"\n          >\n            <path\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              d=\"M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-4.898 0L2.697 16.126ZM12 15.75h.01\"\n            /></svg\n        ></span>\n        <div class=\"min-w-0 flex-1\">\n          <p class=\"text-sm font-semibold text-gray-900\">Storage almost full</p>\n          <p class=\"mt-1 text-sm text-gray-600\">You have used 46 GB of 50 GB.</p>\n          <div\n            role=\"progressbar\"\n            aria-label=\"Storage used\"\n            aria-valuemin=\"0\"\n            aria-valuemax=\"100\"\n            aria-valuenow=\"92\"\n            class=\"mt-3 h-1.5 overflow-hidden rounded-full bg-gray-100\"\n          >\n            <div class=\"h-full w-[92%] rounded-full bg-amber-500\"></div>\n          </div>\n          <div class=\"mt-3 flex gap-2\">\n            <a\n              href=\"#\"\n              class=\"rounded-md bg-gray-900 px-2.5 py-1.5 text-sm/none font-medium text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n              >Upgrade plan</a\n            >\n            <button\n              type=\"button\"\n              data-dismiss\n              class=\"rounded-md px-2.5 py-1.5 text-sm/none font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n            >\n              Remind me later\n            </button>\n          </div>\n        </div>\n        <button\n          type=\"button\"\n          data-dismiss\n          class=\"-m-1 shrink-0 rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n        >\n          <span class=\"sr-only\">Dismiss</span>\n          <svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            fill=\"none\"\n            viewBox=\"0 0 24 24\"\n            stroke-width=\"1.5\"\n            stroke=\"currentColor\"\n            class=\"size-5\"\n          >\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 18 18 6M6 6l12 12\" />\n          </svg>\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "toasts"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-toasts-2",
+    "friendlyId": "hyperui-application-toasts-2",
+    "title": "Error with retry (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.154Z",
+    "html": "<div class=\"ml-auto max-w-md p-6\">\n<div\n      data-toast\n      role=\"alert\"\n      class=\"overflow-hidden rounded-xl bg-white p-4 shadow-xl ring-1 ring-gray-950/10\"\n    >\n      <div class=\"flex items-start gap-3\">\n        <span\n          class=\"flex size-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600 ring-1 ring-red-600/20 ring-inset\"\n          ><svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            fill=\"none\"\n            viewBox=\"0 0 24 24\"\n            stroke-width=\"1.5\"\n            stroke=\"currentColor\"\n            class=\"size-5\"\n          >\n            <path\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              d=\"M12 9v3.75m0 3.75h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z\"\n            /></svg\n        ></span>\n        <div class=\"min-w-0 flex-1\">\n          <p class=\"text-sm font-semibold text-gray-900\">Payment failed</p>\n          <p class=\"mt-1 text-sm text-gray-600\">\n            Your card was declined. Try again or use a different card.\n          </p>\n          <div class=\"mt-3 flex gap-2\">\n            <button\n              type=\"button\"\n              data-retry\n              class=\"inline-flex items-center gap-1.5 rounded-md bg-red-600 px-2.5 py-1.5 text-sm/none font-medium text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:cursor-wait disabled:opacity-70\"\n            >\n              <span data-retry-spinner hidden\n                ><svg\n                  aria-hidden=\"true\"\n                  xmlns=\"http://www.w3.org/2000/svg\"\n                  fill=\"none\"\n                  viewBox=\"0 0 24 24\"\n                  stroke-width=\"2\"\n                  stroke=\"currentColor\"\n                  class=\"size-4 animate-spin motion-reduce:animate-none\"\n                >\n                  <path\n                    stroke-linecap=\"round\"\n                    stroke-linejoin=\"round\"\n                    d=\"M12 3a9 9 0 1 0 9 9\"\n                  /></svg\n              ></span>\n              <span data-retry-label>Try again</span>\n            </button>\n            <button\n              type=\"button\"\n              class=\"rounded-md px-2.5 py-1.5 text-sm/none font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n            >\n              Change card\n            </button>\n          </div>\n        </div>\n        <button\n          type=\"button\"\n          data-dismiss\n          class=\"-m-1 shrink-0 rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n        >\n          <span class=\"sr-only\">Dismiss</span>\n          <svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            fill=\"none\"\n            viewBox=\"0 0 24 24\"\n            stroke-width=\"1.5\"\n            stroke=\"currentColor\"\n            class=\"size-5\"\n          >\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 18 18 6M6 6l12 12\" />\n          </svg>\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "toasts"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-toasts-1",
+    "friendlyId": "hyperui-application-toasts-1",
+    "title": "Success (HyperUI)",
+    "author": "hyperui",
+    "category": "Notifications",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.133Z",
+    "html": "<div class=\"ml-auto max-w-md p-6\">\n<div\n      data-toast\n      role=\"status\"\n      class=\"overflow-hidden rounded-xl bg-white p-4 shadow-xl ring-1 ring-gray-950/10\"\n    >\n      <div class=\"flex items-start gap-3\">\n        <span\n          class=\"flex size-9 shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-600 ring-1 ring-green-600/20 ring-inset\"\n          ><svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            fill=\"none\"\n            viewBox=\"0 0 24 24\"\n            stroke-width=\"1.5\"\n            stroke=\"currentColor\"\n            class=\"size-5\"\n          >\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m4.5 12.75 6 6 9-13.5\" /></svg\n        ></span>\n        <div class=\"min-w-0 flex-1\">\n          <p class=\"text-sm font-semibold text-gray-900\">Invoice sent</p>\n          <p class=\"mt-1 text-sm text-gray-600\">INV-0142 was emailed to accounts@northwind.co.</p>\n          <a\n            href=\"#\"\n            class=\"mt-2 inline-block rounded-sm text-sm font-medium text-green-700 underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n            >View invoice</a\n          >\n        </div>\n        <button\n          type=\"button\"\n          data-dismiss\n          class=\"-m-1 shrink-0 rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900\"\n        >\n          <span class=\"sr-only\">Dismiss</span>\n          <svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            fill=\"none\"\n            viewBox=\"0 0 24 24\"\n            stroke-width=\"1.5\"\n            stroke=\"currentColor\"\n            class=\"size-5\"\n          >\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 18 18 6M6 6l12 12\" />\n          </svg>\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "toasts"
+    ],
+    "source": "markmead/hyperui"
+  },
   {
     "id": "uiv-594591",
     "title": "Fuzzy Fly 47",

@@ -1,11 +1,91 @@
 /**
- * UIverse.io Scraped & Synced Data - Toggles
- * Updated: 2026-11-14T15:48:32.889Z
- * Total: 436
+ * UIForge Synced Data (Uiverse.io + HyperUI) - Toggles
+ * Updated: 2026-12-14T07:24:29.953Z
+ * Total: 440
  */
 
 window.UIVERSE_DATA = window.UIVERSE_DATA || {};
 window.UIVERSE_DATA['Toggles'] = [
+  {
+    "id": "hui-hyperui-application-toggles-4",
+    "friendlyId": "hyperui-application-toggles-4",
+    "title": "Apple (HyperUI)",
+    "author": "hyperui",
+    "category": "Toggles",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.780Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<label\n      for=\"AcceptConditions\"\n      class=\"relative block h-8 w-14 rounded-full bg-gray-300 transition-colors [-webkit-tap-highlight-color:transparent] has-checked:bg-blue-500\"\n    >\n      <input\n        type=\"checkbox\"\n        id=\"AcceptConditions\"\n        aria-label=\"Accept conditions\"\n        class=\"peer sr-only\"\n      />\n\n      <span\n        class=\"absolute inset-y-0 start-0 m-1 size-6 rounded-full bg-gray-300 ring-[6px] ring-white transition-all ring-inset peer-checked:start-8 peer-checked:w-2 peer-checked:bg-white peer-checked:ring-transparent\"\n      >\n      </span>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "toggles"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-toggles-3",
+    "friendlyId": "hyperui-application-toggles-3",
+    "title": "Material (HyperUI)",
+    "author": "hyperui",
+    "category": "Toggles",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.776Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<label\n      for=\"AcceptConditions\"\n      class=\"relative block h-8 w-12 [-webkit-tap-highlight-color:transparent]\"\n    >\n      <input\n        type=\"checkbox\"\n        id=\"AcceptConditions\"\n        aria-label=\"Accept conditions\"\n        class=\"peer sr-only\"\n      />\n\n      <span class=\"absolute inset-0 m-auto h-2 rounded-full bg-gray-300\"></span>\n\n      <span\n        class=\"absolute inset-y-0 start-0 m-auto size-6 rounded-full bg-gray-500 transition-[inset-inline-start] peer-checked:start-6 peer-checked:*:scale-0\"\n      >\n        <span class=\"absolute inset-0 m-auto size-4 rounded-full bg-gray-200 transition-transform\">\n        </span>\n      </span>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "toggles"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-toggles-2",
+    "friendlyId": "hyperui-application-toggles-2",
+    "title": "Base with icon (HyperUI)",
+    "author": "hyperui",
+    "category": "Toggles",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.776Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<label\n      for=\"AcceptConditions\"\n      class=\"group relative block h-8 w-14 rounded-full bg-gray-300 transition-colors [-webkit-tap-highlight-color:transparent] has-checked:bg-green-500\"\n    >\n      <input\n        type=\"checkbox\"\n        id=\"AcceptConditions\"\n        aria-label=\"Accept conditions\"\n        class=\"peer sr-only\"\n      />\n\n      <span\n        class=\"absolute inset-y-0 start-0 m-1 grid size-6 place-content-center rounded-full bg-white text-gray-700 transition-[inset-inline-start] peer-checked:start-6 peer-checked:*:first:hidden *:last:hidden peer-checked:*:last:block\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-4\"\n        >\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 18 18 6M6 6l12 12\" />\n        </svg>\n\n        <svg\n          aria-hidden=\"true\"\n          xmlns=\"http://www.w3.org/2000/svg\"\n          fill=\"none\"\n          viewBox=\"0 0 24 24\"\n          stroke-width=\"1.5\"\n          stroke=\"currentColor\"\n          class=\"size-4\"\n        >\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m4.5 12.75 6 6 9-13.5\" />\n        </svg>\n      </span>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "toggles"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-toggles-1",
+    "friendlyId": "hyperui-application-toggles-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Toggles",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:28.782Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<label\n      for=\"AcceptConditions\"\n      class=\"relative block h-8 w-14 rounded-full bg-gray-300 transition-colors [-webkit-tap-highlight-color:transparent] has-checked:bg-green-500\"\n    >\n      <input\n        type=\"checkbox\"\n        id=\"AcceptConditions\"\n        aria-label=\"Accept conditions\"\n        class=\"peer sr-only\"\n      />\n\n      <span\n        class=\"absolute inset-y-0 start-0 m-1 size-6 rounded-full bg-white transition-[inset-inline-start] peer-checked:start-6\"\n      ></span>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "toggles"
+    ],
+    "source": "markmead/hyperui"
+  },
   {
     "id": "uiv-130955",
     "title": "dry-rabbit-69",

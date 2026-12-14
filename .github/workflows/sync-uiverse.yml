@@ -22,6 +22,8 @@ jobs:
           node-version: 20
 
       - name: Run Uiverse Synchronizer
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node sync_uiverse.js
 
       - name: Commit and Push Changes

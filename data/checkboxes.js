@@ -1,11 +1,131 @@
 /**
- * UIverse.io Scraped & Synced Data - Checkboxes
- * Updated: 2026-11-14T15:48:20.913Z
- * Total: 343
+ * UIForge Synced Data (Uiverse.io + HyperUI) - Checkboxes
+ * Updated: 2026-12-14T07:24:29.887Z
+ * Total: 349
  */
 
 window.UIVERSE_DATA = window.UIVERSE_DATA || {};
 window.UIVERSE_DATA['Checkboxes'] = [
+  {
+    "id": "hui-hyperui-neobrutalism-checkboxes-3",
+    "friendlyId": "hyperui-neobrutalism-checkboxes-3",
+    "title": "Grouped (HyperUI)",
+    "author": "hyperui",
+    "category": "Checkboxes",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.166Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<fieldset>\n      <legend class=\"sr-only\">Checkboxes</legend>\n\n      <div\n        class=\"flex flex-col items-start divide-y-2 divide-black border-2 border-black bg-white shadow-[4px_4px_0_0] shadow-black\"\n      >\n        <label\n          for=\"Option1\"\n          class=\"inline-flex items-start gap-3 p-4 focus-within:bg-yellow-200 hover:bg-yellow-200\"\n        >\n          <input\n            type=\"checkbox\"\n            class=\"size-6 border-2 border-black bg-white shadow-[2px_2px_0_0] shadow-black checked:bg-black focus:ring-2 focus:ring-black\"\n            id=\"Option1\"\n          />\n\n          <div class=\"text-black\">\n            <strong class=\"font-semibold\"> Option 1 </strong>\n\n            <p class=\"mt-0.5 text-sm text-pretty\">\n              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n            </p>\n          </div>\n        </label>\n\n        <label\n          for=\"Option2\"\n          class=\"inline-flex items-start gap-3 p-4 focus-within:bg-yellow-200 hover:bg-yellow-200\"\n        >\n          <input\n            type=\"checkbox\"\n            class=\"size-6 border-2 border-black bg-white shadow-[2px_2px_0_0] shadow-black checked:bg-black focus:ring-2 focus:ring-black\"\n            id=\"Option2\"\n          />\n\n          <div class=\"text-black\">\n            <strong class=\"font-semibold\"> Option 2 </strong>\n\n            <p class=\"mt-0.5 text-sm text-pretty\">\n              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n            </p>\n          </div>\n        </label>\n\n        <label\n          for=\"Option3\"\n          class=\"inline-flex items-start gap-3 p-4 focus-within:bg-yellow-200 hover:bg-yellow-200\"\n        >\n          <input\n            type=\"checkbox\"\n            class=\"size-6 border-2 border-black bg-white shadow-[2px_2px_0_0] shadow-black checked:bg-black focus:ring-2 focus:ring-black\"\n            id=\"Option3\"\n          />\n\n          <div class=\"text-black\">\n            <strong class=\"font-semibold\"> Option 3 </strong>\n\n            <p class=\"mt-0.5 text-sm text-pretty\">\n              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n            </p>\n          </div>\n        </label>\n      </div>\n    </fieldset>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "checkboxes"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-checkboxes-2",
+    "friendlyId": "hyperui-neobrutalism-checkboxes-2",
+    "title": "Base with description (HyperUI)",
+    "author": "hyperui",
+    "category": "Checkboxes",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.209Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<fieldset>\n      <legend class=\"sr-only\">Checkboxes</legend>\n\n      <div class=\"flex flex-col items-start gap-3\">\n        <label for=\"Option1\" class=\"inline-flex items-start gap-3 text-black\">\n          <input\n            type=\"checkbox\"\n            class=\"size-6 border-2 border-black bg-white shadow-[2px_2px_0_0] shadow-black checked:bg-black focus:ring-2 focus:ring-black\"\n            id=\"Option1\"\n          />\n\n          <div>\n            <strong class=\"font-semibold\"> Option 1 </strong>\n\n            <p class=\"mt-0.5 text-sm text-pretty\">\n              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n            </p>\n          </div>\n        </label>\n\n        <label for=\"Option2\" class=\"inline-flex items-start gap-3 text-black\">\n          <input\n            type=\"checkbox\"\n            class=\"size-6 border-2 border-black bg-white shadow-[2px_2px_0_0] shadow-black checked:bg-black focus:ring-2 focus:ring-black\"\n            id=\"Option2\"\n          />\n\n          <div>\n            <strong class=\"font-semibold\"> Option 2 </strong>\n\n            <p class=\"mt-0.5 text-sm text-pretty\">\n              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n            </p>\n          </div>\n        </label>\n\n        <label for=\"Option3\" class=\"inline-flex items-start gap-3 text-black\">\n          <input\n            type=\"checkbox\"\n            class=\"size-6 border-2 border-black bg-white shadow-[2px_2px_0_0] shadow-black checked:bg-black focus:ring-2 focus:ring-black\"\n            id=\"Option3\"\n          />\n\n          <div>\n            <strong class=\"font-semibold\"> Option 3 </strong>\n\n            <p class=\"mt-0.5 text-sm text-pretty\">\n              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n            </p>\n          </div>\n        </label>\n      </div>\n    </fieldset>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "checkboxes"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-checkboxes-1",
+    "friendlyId": "hyperui-neobrutalism-checkboxes-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Checkboxes",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.166Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<fieldset>\n      <legend class=\"sr-only\">Checkboxes</legend>\n\n      <div class=\"flex flex-col items-start gap-3\">\n        <label for=\"Option1\" class=\"inline-flex items-center gap-3 text-black\">\n          <input\n            type=\"checkbox\"\n            class=\"size-6 border-2 border-black bg-white shadow-[2px_2px_0_0] shadow-black checked:bg-black focus:ring-2 focus:ring-black\"\n            id=\"Option1\"\n          />\n\n          <span class=\"font-semibold\"> Option 1 </span>\n        </label>\n\n        <label for=\"Option2\" class=\"inline-flex items-center gap-3 text-black\">\n          <input\n            type=\"checkbox\"\n            class=\"size-6 border-2 border-black bg-white shadow-[2px_2px_0_0] shadow-black checked:bg-black focus:ring-2 focus:ring-black\"\n            id=\"Option2\"\n          />\n\n          <span class=\"font-semibold\"> Option 2 </span>\n        </label>\n\n        <label for=\"Option3\" class=\"inline-flex items-center gap-3 text-black\">\n          <input\n            type=\"checkbox\"\n            class=\"size-6 border-2 border-black bg-white shadow-[2px_2px_0_0] shadow-black checked:bg-black focus:ring-2 focus:ring-black\"\n            id=\"Option3\"\n          />\n\n          <span class=\"font-semibold\"> Option 3 </span>\n        </label>\n      </div>\n    </fieldset>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "checkboxes"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-checkboxes-3",
+    "friendlyId": "hyperui-application-checkboxes-3",
+    "title": "Described with divide (HyperUI)",
+    "author": "hyperui",
+    "category": "Checkboxes",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.163Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<fieldset>\n      <legend class=\"sr-only\">Checkboxes</legend>\n\n      <div class=\"flow-root\">\n        <div class=\"-my-3 flex flex-col items-start divide-y divide-gray-200\">\n          <label for=\"Option1\" class=\"inline-flex items-start gap-3 py-3\">\n            <input\n              type=\"checkbox\"\n              class=\"my-0.5 size-5 rounded border-gray-300 shadow-sm\"\n              id=\"Option1\"\n            />\n\n            <div>\n              <span class=\"font-medium text-gray-700\"> Option 1 </span>\n\n              <p class=\"mt-0.5 text-sm text-gray-700\">\n                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n              </p>\n            </div>\n          </label>\n\n          <label for=\"Option2\" class=\"inline-flex items-start gap-3 py-3\">\n            <input\n              type=\"checkbox\"\n              class=\"my-0.5 size-5 rounded border-gray-300 shadow-sm\"\n              id=\"Option2\"\n            />\n\n            <div>\n              <span class=\"font-medium text-gray-700\"> Option 2 </span>\n\n              <p class=\"mt-0.5 text-sm text-gray-700\">\n                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n              </p>\n            </div>\n          </label>\n\n          <label for=\"Option3\" class=\"inline-flex items-start gap-3 py-3\">\n            <input\n              type=\"checkbox\"\n              class=\"my-0.5 size-5 rounded border-gray-300 shadow-sm\"\n              id=\"Option3\"\n            />\n\n            <div>\n              <span class=\"font-medium text-gray-700\"> Option 3 </span>\n\n              <p class=\"mt-0.5 text-sm text-gray-700\">\n                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n              </p>\n            </div>\n          </label>\n        </div>\n      </div>\n    </fieldset>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "checkboxes"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-checkboxes-2",
+    "friendlyId": "hyperui-application-checkboxes-2",
+    "title": "Described (HyperUI)",
+    "author": "hyperui",
+    "category": "Checkboxes",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.165Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<fieldset>\n      <legend class=\"sr-only\">Checkboxes</legend>\n\n      <div class=\"flex flex-col items-start gap-3\">\n        <label for=\"Option1\" class=\"inline-flex items-start gap-3\">\n          <input\n            type=\"checkbox\"\n            class=\"my-0.5 size-5 rounded border-gray-300 shadow-sm\"\n            id=\"Option1\"\n          />\n\n          <div>\n            <span class=\"font-medium text-gray-700\"> Option 1 </span>\n\n            <p class=\"mt-0.5 text-sm text-gray-700\">\n              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n            </p>\n          </div>\n        </label>\n\n        <label for=\"Option2\" class=\"inline-flex items-start gap-3\">\n          <input\n            type=\"checkbox\"\n            class=\"my-0.5 size-5 rounded border-gray-300 shadow-sm\"\n            id=\"Option2\"\n          />\n\n          <div>\n            <span class=\"font-medium text-gray-700\"> Option 2 </span>\n\n            <p class=\"mt-0.5 text-sm text-gray-700\">\n              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n            </p>\n          </div>\n        </label>\n\n        <label for=\"Option3\" class=\"inline-flex items-start gap-3\">\n          <input\n            type=\"checkbox\"\n            class=\"my-0.5 size-5 rounded border-gray-300 shadow-sm\"\n            id=\"Option3\"\n          />\n\n          <div>\n            <span class=\"font-medium text-gray-700\"> Option 3 </span>\n\n            <p class=\"mt-0.5 text-sm text-gray-700\">\n              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.\n            </p>\n          </div>\n        </label>\n      </div>\n    </fieldset>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "checkboxes"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-checkboxes-1",
+    "friendlyId": "hyperui-application-checkboxes-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Checkboxes",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:25.203Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<fieldset>\n      <legend class=\"sr-only\">Checkboxes</legend>\n\n      <div class=\"flex flex-col items-start gap-3\">\n        <label for=\"Option1\" class=\"inline-flex items-center gap-3\">\n          <input type=\"checkbox\" class=\"size-5 rounded border-gray-300 shadow-sm\" id=\"Option1\" />\n\n          <span class=\"font-medium text-gray-700\"> Option 1 </span>\n        </label>\n\n        <label for=\"Option2\" class=\"inline-flex items-center gap-3\">\n          <input type=\"checkbox\" class=\"size-5 rounded border-gray-300 shadow-sm\" id=\"Option2\" />\n\n          <span class=\"font-medium text-gray-700\"> Option 2 </span>\n        </label>\n\n        <label for=\"Option3\" class=\"inline-flex items-center gap-3\">\n          <input type=\"checkbox\" class=\"size-5 rounded border-gray-300 shadow-sm\" id=\"Option3\" />\n\n          <span class=\"font-medium text-gray-700\"> Option 3 </span>\n        </label>\n      </div>\n    </fieldset>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "checkboxes"
+    ],
+    "source": "markmead/hyperui"
+  },
   {
     "id": "uiv-477870",
     "title": "white-seahorse-98",

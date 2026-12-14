@@ -1,34 +1,39 @@
 /**
- * UIverse Components Manifest Metadata
- * Updated: 2026-11-14T16:19:52.233Z
- * Total Components: 6.002
+ * UIForge Components Manifest Metadata
+ * Sources: uiverse-io/galaxy + markmead/hyperui (MIT)
+ * Updated: 2026-12-14T07:24:30.014Z
+ * Total Components: 6.122
  */
 window.UIVERSE_MANIFEST = {
-  "total": 6002,
-  "updatedAt": "2026-11-14T16:19:52.233Z",
+  "total": 6122,
+  "updatedAt": "2026-12-14T07:24:30.014Z",
+  "sources": [
+    "uiverse-io/galaxy",
+    "markmead/hyperui"
+  ],
   "categories": {
     "Buttons": {
-      "count": 1937,
+      "count": 1952,
       "file": "buttons.js"
     },
     "Cards": {
-      "count": 1179,
+      "count": 1204,
       "file": "cards.js"
     },
     "Checkboxes": {
-      "count": 343,
+      "count": 349,
       "file": "checkboxes.js"
     },
     "Forms": {
-      "count": 240,
+      "count": 252,
       "file": "forms.js"
     },
     "Inputs": {
-      "count": 337,
+      "count": 363,
       "file": "inputs.js"
     },
     "Notifications": {
-      "count": 23,
+      "count": 38,
       "file": "notifications.js"
     },
     "Patterns": {
@@ -36,11 +41,11 @@ window.UIVERSE_MANIFEST = {
       "file": "patterns.js"
     },
     "Radio Buttons": {
-      "count": 169,
+      "count": 172,
       "file": "radio_buttons.js"
     },
     "Toggles": {
-      "count": 436,
+      "count": 440,
       "file": "toggles.js"
     },
     "Tooltips": {
@@ -48,7 +53,7 @@ window.UIVERSE_MANIFEST = {
       "file": "tooltips.js"
     },
     "Loaders": {
-      "count": 1093,
+      "count": 1107,
       "file": "loaders.js"
     }
   }

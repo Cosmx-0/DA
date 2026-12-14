@@ -1,11 +1,531 @@
 /**
- * UIverse.io Scraped & Synced Data - Inputs
- * Updated: 2026-11-14T15:48:24.401Z
- * Total: 337
+ * UIForge Synced Data (Uiverse.io + HyperUI) - Inputs
+ * Updated: 2026-12-14T07:24:29.910Z
+ * Total: 363
  */
 
 window.UIVERSE_DATA = window.UIVERSE_DATA || {};
 window.UIVERSE_DATA['Inputs'] = [
+  {
+    "id": "hui-hyperui-neobrutalism-selects-3",
+    "friendlyId": "hyperui-neobrutalism-selects-3",
+    "title": "Datalist (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.917Z",
+    "html": "<div class=\"mx-auto max-w-xs p-6\">\n<label for=\"Headline\" class=\"text-black\">\n      <span class=\"text-sm font-semibold\"> Headliner </span>\n\n      <div class=\"relative\">\n        <input\n          type=\"text\"\n          id=\"Headline\"\n          list=\"HeadlineList\"\n          placeholder=\"Please select\"\n          class=\"mt-0.5 w-full border-2 border-black bg-white placeholder-black shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 sm:text-sm [&::-webkit-calendar-picker-indicator]:opacity-0\"\n        />\n\n        <span class=\"absolute inset-y-0 end-0 grid w-8 place-content-center\">\n          <svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            viewBox=\"0 0 16 16\"\n            fill=\"currentColor\"\n            class=\"size-4\"\n          >\n            <path\n              fill-rule=\"evenodd\"\n              d=\"M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z\"\n              clip-rule=\"evenodd\"\n            />\n          </svg>\n        </span>\n      </div>\n\n      <datalist name=\"Headline\" id=\"HeadlineList\">\n        <option value=\"JM\">John Mayer</option>\n        <option value=\"SRV\">Stevie Ray Vaughn</option>\n        <option value=\"JH\">Jimi Hendrix</option>\n        <option value=\"BBK\">B.B King</option>\n        <option value=\"AK\">Albert King</option>\n        <option value=\"BG\">Buddy Guy</option>\n        <option value=\"EC\">Eric Clapton</option>\n      </datalist>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "selects"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-selects-2",
+    "friendlyId": "hyperui-neobrutalism-selects-2",
+    "title": "Option groups (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.893Z",
+    "html": "<div class=\"mx-auto max-w-xs p-6\">\n<label for=\"Headline\" class=\"text-black\">\n      <span class=\"text-sm font-semibold\"> Headliner </span>\n\n      <select\n        name=\"Headline\"\n        id=\"Headline\"\n        class=\"mt-0.5 w-full border-2 border-black bg-white placeholder-black shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 sm:text-sm\"\n      >\n        <option value=\"\">Please select</option>\n\n        <optgroup label=\"A\">\n          <option value=\"AK\">Albert King</option>\n        </optgroup>\n\n        <optgroup label=\"B\">\n          <option value=\"BBK\">B.B King</option>\n          <option value=\"BG\">Buddy Guy</option>\n        </optgroup>\n\n        <optgroup label=\"E\">\n          <option value=\"EC\">Eric Clapton</option>\n        </optgroup>\n\n        <optgroup label=\"J\">\n          <option value=\"JM\">John Mayer</option>\n          <option value=\"JH\">Jimi Hendrix</option>\n        </optgroup>\n\n        <optgroup label=\"S\">\n          <option value=\"SRV\">Stevie Ray Vaughn</option>\n        </optgroup>\n      </select>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "selects"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-selects-1",
+    "friendlyId": "hyperui-neobrutalism-selects-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.846Z",
+    "html": "<div class=\"mx-auto max-w-xs p-6\">\n<label for=\"Headline\" class=\"text-black\">\n      <span class=\"text-sm font-semibold\"> Headliner </span>\n\n      <select\n        name=\"Headline\"\n        id=\"Headline\"\n        class=\"mt-0.5 w-full border-2 border-black bg-white placeholder-black shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 sm:text-sm\"\n      >\n        <option value=\"\">Please select</option>\n        <option value=\"JM\">John Mayer</option>\n        <option value=\"SRV\">Stevie Ray Vaughn</option>\n        <option value=\"JH\">Jimi Hendrix</option>\n        <option value=\"BBK\">B.B King</option>\n        <option value=\"AK\">Albert King</option>\n        <option value=\"BG\">Buddy Guy</option>\n        <option value=\"EC\">Eric Clapton</option>\n      </select>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "selects"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-inputs-6",
+    "friendlyId": "hyperui-neobrutalism-inputs-6",
+    "title": "Actions outside (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.883Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<div>\n      <label for=\"Notes\" class=\"text-black\">\n        <span class=\"text-sm font-semibold\"> Notes </span>\n\n        <textarea\n          id=\"Notes\"\n          class=\"mt-0.5 w-full resize-none border-2 border-black bg-white shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 sm:text-sm\"\n          rows=\"4\"\n        ></textarea>\n      </label>\n\n      <div class=\"mt-3 flex items-center justify-end gap-3\">\n        <button\n          type=\"button\"\n          class=\"border-2 px-3 py-1.5 text-sm font-semibold text-black shadow-[2px_2px_0_0] shadow-black hover:bg-yellow-200 focus:ring-2 focus:ring-yellow-300 focus:outline-hidden\"\n        >\n          Clear\n        </button>\n\n        <button\n          type=\"button\"\n          class=\"border-2 bg-yellow-200 px-3 py-1.5 text-sm font-semibold text-black shadow-[2px_2px_0_0] shadow-black hover:bg-yellow-400 focus:bg-yellow-200 focus:ring-2 focus:ring-yellow-300 focus:outline-hidden\"\n        >\n          Save\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-inputs-5",
+    "friendlyId": "hyperui-neobrutalism-inputs-5",
+    "title": "Actions inside (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.887Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<label for=\"Notes\" class=\"text-black\">\n      <span class=\"text-sm font-semibold\"> Notes </span>\n\n      <div\n        class=\"relative mt-0.5 overflow-hidden border-2 border-black shadow-[4px_4px_0_0] shadow-black focus-within:ring-2 focus-within:ring-yellow-300\"\n      >\n        <textarea\n          id=\"Notes\"\n          class=\"w-full resize-none border-0 bg-white focus:ring-0 sm:text-sm\"\n          rows=\"4\"\n        ></textarea>\n\n        <div class=\"flex items-center justify-end gap-3 border-t-2 border-black p-3\">\n          <button\n            type=\"button\"\n            class=\"border-2 px-3 py-1.5 text-sm font-semibold text-black shadow-[2px_2px_0_0] shadow-black hover:bg-yellow-200 focus:ring-2 focus:ring-yellow-300 focus:outline-hidden\"\n          >\n            Clear\n          </button>\n\n          <button\n            type=\"button\"\n            class=\"border-2 bg-yellow-200 px-3 py-1.5 text-sm font-semibold text-black shadow-[2px_2px_0_0] shadow-black hover:bg-yellow-400 focus:bg-yellow-200 focus:ring-2 focus:ring-yellow-300 focus:outline-hidden\"\n          >\n            Save\n          </button>\n        </div>\n      </div>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-inputs-4",
+    "friendlyId": "hyperui-neobrutalism-inputs-4",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.875Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<label for=\"Notes\" class=\"text-black\">\n      <span class=\"text-sm font-semibold\"> Notes </span>\n\n      <textarea\n        id=\"Notes\"\n        class=\"mt-0.5 w-full resize-none border-2 border-black bg-white shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 sm:text-sm\"\n        rows=\"4\"\n      ></textarea>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-inputs-3",
+    "friendlyId": "hyperui-neobrutalism-inputs-3",
+    "title": "Search (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.572Z",
+    "html": "<div class=\"mx-auto max-w-sm p-6\">\n<label for=\"Search\">\n      <span class=\"sr-only\"> Search </span>\n\n      <div\n        class=\"flex border-2 border-black shadow-[4px_4px_0_0] shadow-black focus-within:ring-2 focus-within:ring-yellow-300\"\n      >\n        <input\n          type=\"search\"\n          id=\"Search\"\n          class=\"w-full border-none bg-white text-black focus:ring-0 sm:text-sm\"\n        />\n\n        <button\n          type=\"submit\"\n          class=\"bg-yellow-300 px-4 py-2 text-xs/none font-bold tracking-wide uppercase hover:bg-yellow-400 focus:bg-yellow-400 focus:outline-hidden\"\n        >\n          Search\n        </button>\n      </div>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-inputs-2",
+    "friendlyId": "hyperui-neobrutalism-inputs-2",
+    "title": "Base with icon (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.535Z",
+    "html": "<div class=\"mx-auto max-w-sm p-6\">\n<label for=\"Email\" class=\"text-black\">\n      <span class=\"text-sm font-semibold\"> Email </span>\n\n      <div class=\"relative mt-0.5\">\n        <input\n          type=\"email\"\n          autocomplete=\"email\"\n          id=\"Email\"\n          class=\"w-full border-2 border-black bg-white pe-8 shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 sm:text-sm\"\n        />\n\n        <span class=\"absolute top-1 right-1 grid size-8 place-content-center bg-black text-white\">\n          <svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            viewBox=\"0 0 16 16\"\n            fill=\"currentColor\"\n            class=\"size-4\"\n          >\n            <path\n              fill-rule=\"evenodd\"\n              d=\"M11.89 4.111a5.5 5.5 0 1 0 0 7.778.75.75 0 1 1 1.06 1.061A7 7 0 1 1 15 8a2.5 2.5 0 0 1-4.083 1.935A3.5 3.5 0 1 1 11.5 8a1 1 0 0 0 2 0 5.48 5.48 0 0 0-1.61-3.889ZM10 8a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z\"\n              clip-rule=\"evenodd\"\n            />\n          </svg>\n        </span>\n      </div>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-neobrutalism-inputs-1",
+    "friendlyId": "hyperui-neobrutalism-inputs-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.487Z",
+    "html": "<div class=\"mx-auto max-w-sm p-6\">\n<label for=\"Email\" class=\"text-black\">\n      <span class=\"text-sm font-semibold\"> Email </span>\n\n      <input\n        type=\"email\"\n        autocomplete=\"email\"\n        id=\"Email\"\n        class=\"mt-0.5 w-full border-2 border-black bg-white shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 sm:text-sm\"\n      />\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "neobrutalism",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-selects-3",
+    "friendlyId": "hyperui-application-selects-3",
+    "title": "Datalist (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.562Z",
+    "html": "<div class=\"mx-auto max-w-xs p-6\">\n<label for=\"Headline\">\n      <span class=\"text-sm font-medium text-gray-700\"> Headliner </span>\n\n      <div class=\"relative\">\n        <input\n          type=\"text\"\n          id=\"Headline\"\n          list=\"HeadlineList\"\n          placeholder=\"Please select\"\n          class=\"mt-0.5 w-full rounded border-gray-300 pe-8 shadow-sm sm:text-sm [&::-webkit-calendar-picker-indicator]:opacity-0\"\n        />\n\n        <span class=\"absolute inset-y-0 end-0 grid w-8 place-content-center text-gray-700\">\n          <svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            fill=\"none\"\n            viewBox=\"0 0 24 24\"\n            stroke-width=\"1.5\"\n            stroke=\"currentColor\"\n            class=\"size-4\"\n          >\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m19.5 8.25-7.5 7.5-7.5-7.5\" />\n          </svg>\n        </span>\n      </div>\n\n      <datalist name=\"Headline\" id=\"HeadlineList\">\n        <option value=\"JM\">John Mayer</option>\n        <option value=\"SRV\">Stevie Ray Vaughn</option>\n        <option value=\"JH\">Jimi Hendrix</option>\n        <option value=\"BBK\">B.B King</option>\n        <option value=\"AK\">Albert King</option>\n        <option value=\"BG\">Buddy Guy</option>\n        <option value=\"EC\">Eric Clapton</option>\n      </datalist>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "selects"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-selects-2",
+    "friendlyId": "hyperui-application-selects-2",
+    "title": "Option groups (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.520Z",
+    "html": "<div class=\"mx-auto max-w-xs p-6\">\n<label for=\"Headline\">\n      <span class=\"text-sm font-medium text-gray-700\"> Headliner </span>\n\n      <select\n        name=\"Headline\"\n        id=\"Headline\"\n        class=\"mt-0.5 w-full rounded-lg border-gray-300 sm:text-sm\"\n      >\n        <option value=\"\">Please select</option>\n\n        <optgroup label=\"A\">\n          <option value=\"AK\">Albert King</option>\n        </optgroup>\n\n        <optgroup label=\"B\">\n          <option value=\"BBK\">B.B King</option>\n          <option value=\"BG\">Buddy Guy</option>\n        </optgroup>\n\n        <optgroup label=\"E\">\n          <option value=\"EC\">Eric Clapton</option>\n        </optgroup>\n\n        <optgroup label=\"J\">\n          <option value=\"JM\">John Mayer</option>\n          <option value=\"JH\">Jimi Hendrix</option>\n        </optgroup>\n\n        <optgroup label=\"S\">\n          <option value=\"SRV\">Stevie Ray Vaughn</option>\n        </optgroup>\n      </select>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "selects"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-selects-1",
+    "friendlyId": "hyperui-application-selects-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.543Z",
+    "html": "<div class=\"mx-auto max-w-xs p-6\">\n<label for=\"Headline\">\n      <span class=\"text-sm font-medium text-gray-700\"> Headliner </span>\n\n      <select\n        name=\"Headline\"\n        id=\"Headline\"\n        class=\"mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm\"\n      >\n        <option value=\"\">Please select</option>\n        <option value=\"JM\">John Mayer</option>\n        <option value=\"SRV\">Stevie Ray Vaughn</option>\n        <option value=\"JH\">Jimi Hendrix</option>\n        <option value=\"BBK\">B.B King</option>\n        <option value=\"AK\">Albert King</option>\n        <option value=\"BG\">Buddy Guy</option>\n        <option value=\"EC\">Eric Clapton</option>\n      </select>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "selects"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-9",
+    "friendlyId": "hyperui-application-inputs-9",
+    "title": "Base with output (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.505Z",
+    "html": "<div class=\"mx-auto max-w-sm p-6\">\n<label for=\"maxVolume\">\n      <span class=\"block text-sm font-medium text-gray-900\">Max Volume</span>\n\n      <div class=\"mt-3 flex items-center gap-3\">\n        <input\n          type=\"range\"\n          name=\"maxVolume\"\n          id=\"maxVolume\"\n          min=\"0\"\n          max=\"100\"\n          value=\"20\"\n          class=\"h-3.5 w-full appearance-none rounded-full bg-gray-300 [&::-webkit-slider-thumb]:size-7 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[6px] [&::-webkit-slider-thumb]:border-gray-500 [&::-webkit-slider-thumb]:bg-gray-200\"\n        />\n\n        <span class=\"text-sm/none font-medium text-gray-700\">20%</span>\n      </div>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-8",
+    "friendlyId": "hyperui-application-inputs-8",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.522Z",
+    "html": "<div class=\"mx-auto max-w-sm p-6\">\n<label for=\"maxVolume\">\n      <span class=\"block text-sm font-medium text-gray-900\">Max Volume</span>\n\n      <input\n        type=\"range\"\n        name=\"maxVolume\"\n        id=\"maxVolume\"\n        min=\"0\"\n        max=\"100\"\n        value=\"20\"\n        class=\"mt-3 h-3.5 w-full appearance-none rounded-full bg-gray-300 [&::-webkit-slider-thumb]:size-7 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[6px] [&::-webkit-slider-thumb]:border-gray-500 [&::-webkit-slider-thumb]:bg-gray-200\"\n      />\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-7",
+    "friendlyId": "hyperui-application-inputs-7",
+    "title": "Actions outside (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.514Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<div>\n      <label for=\"Notes\">\n        <span class=\"text-sm font-medium text-gray-700\"> Notes </span>\n\n        <textarea\n          id=\"Notes\"\n          class=\"mt-0.5 w-full resize-none rounded border-gray-300 shadow-sm sm:text-sm\"\n          rows=\"4\"\n        ></textarea>\n      </label>\n\n      <div class=\"mt-1.5 flex items-center justify-end gap-2\">\n        <button\n          type=\"button\"\n          class=\"rounded border border-transparent px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-gray-900\"\n        >\n          Clear\n        </button>\n\n        <button\n          type=\"button\"\n          class=\"rounded border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-900 shadow-sm transition-colors hover:bg-gray-100\"\n        >\n          Save\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-6",
+    "friendlyId": "hyperui-application-inputs-6",
+    "title": "Actions inside (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.528Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<div>\n      <label for=\"Notes\">\n        <span class=\"text-sm font-medium text-gray-700\"> Notes </span>\n\n        <div\n          class=\"relative mt-0.5 overflow-hidden rounded border border-gray-300 shadow-sm focus-within:ring focus-within:ring-blue-600\"\n        >\n          <textarea\n            id=\"Notes\"\n            class=\"w-full resize-none border-none focus:ring-0 sm:text-sm\"\n            rows=\"4\"\n          ></textarea>\n\n          <div class=\"flex items-center justify-end gap-2 p-1.5\">\n            <button\n              type=\"button\"\n              class=\"rounded border border-transparent px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-gray-900\"\n            >\n              Clear\n            </button>\n\n            <button\n              type=\"button\"\n              class=\"rounded border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-900 shadow-sm transition-colors hover:bg-gray-100\"\n            >\n              Save\n            </button>\n          </div>\n        </div>\n      </label>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-5",
+    "friendlyId": "hyperui-application-inputs-5",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.222Z",
+    "html": "<div class=\"mx-auto max-w-lg p-6\">\n<label for=\"Notes\">\n      <span class=\"text-sm font-medium text-gray-700\"> Notes </span>\n\n      <textarea\n        id=\"Notes\"\n        class=\"mt-0.5 w-full resize-none rounded border-gray-300 shadow-sm sm:text-sm\"\n        rows=\"4\"\n      ></textarea>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-4",
+    "friendlyId": "hyperui-application-inputs-4",
+    "title": "Floating label (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.225Z",
+    "html": "<div class=\"mx-auto max-w-sm p-6\">\n<label for=\"Email\" class=\"relative\">\n      <input\n        type=\"email\"\n        autocomplete=\"email\"\n        id=\"Email\"\n        placeholder=\"\"\n        class=\"peer mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm\"\n      />\n\n      <span\n        class=\"absolute inset-y-0 start-3 -translate-y-5 bg-white px-0.5 text-sm font-medium text-gray-700 transition-transform peer-placeholder-shown:translate-y-0 peer-focus:-translate-y-5\"\n      >\n        Email\n      </span>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-3",
+    "friendlyId": "hyperui-application-inputs-3",
+    "title": "Base with button (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.168Z",
+    "html": "<div class=\"mx-auto max-w-sm p-6\">\n<label for=\"Search\">\n      <span class=\"text-sm font-medium text-gray-700\"> Search </span>\n\n      <div class=\"relative\">\n        <input\n          type=\"text\"\n          id=\"Search\"\n          class=\"mt-0.5 w-full rounded border-gray-300 pe-10 shadow-sm sm:text-sm\"\n        />\n\n        <span class=\"absolute inset-y-0 right-2 grid w-8 place-content-center\">\n          <button\n            type=\"button\"\n            aria-label=\"Submit\"\n            class=\"rounded-full p-1.5 text-gray-700 transition-colors hover:bg-gray-100\"\n          >\n            <svg\n              aria-hidden=\"true\"\n              xmlns=\"http://www.w3.org/2000/svg\"\n              fill=\"none\"\n              viewBox=\"0 0 24 24\"\n              stroke-width=\"1.5\"\n              stroke=\"currentColor\"\n              class=\"size-4\"\n            >\n              <path\n                stroke-linecap=\"round\"\n                stroke-linejoin=\"round\"\n                d=\"m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z\"\n              />\n            </svg>\n          </button>\n        </span>\n      </div>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-2",
+    "friendlyId": "hyperui-application-inputs-2",
+    "title": "Base with icon (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.193Z",
+    "html": "<div class=\"mx-auto max-w-sm p-6\">\n<label for=\"Email\">\n      <span class=\"text-sm font-medium text-gray-700\"> Email </span>\n\n      <div class=\"relative\">\n        <input\n          type=\"email\"\n          autocomplete=\"email\"\n          id=\"Email\"\n          class=\"mt-0.5 w-full rounded border-gray-300 pe-8 shadow-sm sm:text-sm\"\n        />\n\n        <span class=\"absolute inset-y-0 end-0 grid w-8 place-content-center text-gray-700\">\n          <svg\n            aria-hidden=\"true\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n            fill=\"none\"\n            viewBox=\"0 0 24 24\"\n            stroke-width=\"1.5\"\n            stroke=\"currentColor\"\n            class=\"size-4\"\n          >\n            <path\n              stroke-linecap=\"round\"\n              stroke-linejoin=\"round\"\n              d=\"M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25\"\n            />\n          </svg>\n        </span>\n      </div>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-14",
+    "friendlyId": "hyperui-application-inputs-14",
+    "title": "Bordered with plus and minus buttons (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.170Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<div>\n      <label for=\"Quantity\" class=\"sr-only\"> Quantity </label>\n\n      <div class=\"flex items-center rounded-sm border border-gray-200\">\n        <button type=\"button\" class=\"size-10 leading-10 text-gray-600 transition hover:opacity-75\">\n          &minus;\n        </button>\n\n        <input\n          type=\"number\"\n          id=\"Quantity\"\n          value=\"1\"\n          class=\"h-10 w-16 border-transparent text-center [-moz-appearance:textfield] sm:text-sm [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none\"\n        />\n\n        <button type=\"button\" class=\"size-10 leading-10 text-gray-600 transition hover:opacity-75\">\n          &plus;\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-13",
+    "friendlyId": "hyperui-application-inputs-13",
+    "title": "Base with plus and minus buttons, no spinners in the input and text centered (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.217Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<div>\n      <label for=\"Quantity\" class=\"sr-only\"> Quantity </label>\n\n      <div class=\"flex items-center gap-1\">\n        <button type=\"button\" class=\"size-10 leading-10 text-gray-600 transition hover:opacity-75\">\n          &minus;\n        </button>\n\n        <input\n          type=\"number\"\n          id=\"Quantity\"\n          value=\"1\"\n          class=\"h-10 w-16 rounded-sm border-gray-200 text-center [-moz-appearance:textfield] sm:text-sm [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none\"\n        />\n\n        <button type=\"button\" class=\"size-10 leading-10 text-gray-600 transition hover:opacity-75\">\n          &plus;\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-12",
+    "friendlyId": "hyperui-application-inputs-12",
+    "title": "Base with plus and minus buttons, no spinners in the input (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.173Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<div>\n      <label for=\"Quantity\" class=\"sr-only\"> Quantity </label>\n\n      <div class=\"flex items-center gap-1\">\n        <button type=\"button\" class=\"size-10 leading-10 text-gray-600 transition hover:opacity-75\">\n          &minus;\n        </button>\n\n        <input\n          type=\"number\"\n          id=\"Quantity\"\n          value=\"1\"\n          class=\"h-10 w-24 rounded-sm border-gray-200 [-moz-appearance:textfield] sm:text-sm [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none\"\n        />\n\n        <button type=\"button\" class=\"size-10 leading-10 text-gray-600 transition hover:opacity-75\">\n          &plus;\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-11",
+    "friendlyId": "hyperui-application-inputs-11",
+    "title": "Base with plus and minus buttons (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.182Z",
+    "html": "<div class=\"flex justify-center p-6\">\n<div>\n      <label for=\"Quantity\" class=\"sr-only\"> Quantity </label>\n\n      <div class=\"flex items-center gap-1\">\n        <button type=\"button\" class=\"size-10 leading-10 text-gray-600 transition hover:opacity-75\">\n          &minus;\n        </button>\n\n        <input\n          type=\"number\"\n          id=\"Quantity\"\n          value=\"1\"\n          class=\"h-10 w-24 rounded-sm border-gray-200 sm:text-sm\"\n        />\n\n        <button type=\"button\" class=\"size-10 leading-10 text-gray-600 transition hover:opacity-75\">\n          &plus;\n        </button>\n      </div>\n    </div>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-10",
+    "friendlyId": "hyperui-application-inputs-10",
+    "title": "Native with tick marks (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.168Z",
+    "html": "<div class=\"mx-auto max-w-sm p-6\">\n<label for=\"maxVolume\">\n      <span class=\"block text-sm font-medium text-gray-900\">Max Volume</span>\n\n      <input\n        type=\"range\"\n        name=\"maxVolume\"\n        id=\"maxVolume\"\n        min=\"0\"\n        max=\"100\"\n        value=\"20\"\n        list=\"volumeTicks\"\n        class=\"mt-1 w-full\"\n      />\n\n      <datalist id=\"volumeTicks\">\n        <option value=\"0\"></option>\n        <option value=\"25\"></option>\n        <option value=\"50\"></option>\n        <option value=\"75\"></option>\n        <option value=\"100\"></option>\n      </datalist>\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
+  {
+    "id": "hui-hyperui-application-inputs-1",
+    "friendlyId": "hyperui-application-inputs-1",
+    "title": "Base (HyperUI)",
+    "author": "hyperui",
+    "category": "Inputs",
+    "likes": 0,
+    "views": 0,
+    "liked": false,
+    "createdAt": "2026-12-14T07:24:26.190Z",
+    "html": "<div class=\"mx-auto max-w-sm p-6\">\n<label for=\"Email\">\n      <span class=\"text-sm font-medium text-gray-700\"> Email </span>\n\n      <input\n        type=\"email\"\n        autocomplete=\"email\"\n        id=\"Email\"\n        class=\"mt-0.5 w-full rounded border-gray-300 shadow-sm sm:text-sm\"\n      />\n    </label>\n</div>",
+    "css": "",
+    "tags": [
+      "tailwind",
+      "hyperui",
+      "application",
+      "inputs"
+    ],
+    "source": "markmead/hyperui"
+  },
   {
     "id": "uiv-859338",
     "title": "proud-husky-84",
