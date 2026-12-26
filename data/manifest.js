@@ -1,12 +1,12 @@
 /**
  * UIForge Components Manifest Metadata
  * Sources: uiverse-io/galaxy + markmead/hyperui (MIT)
- * Updated: 2026-12-25T03:58:53.719Z
+ * Updated: 2026-12-26T03:57:29.559Z
  * Total Components: 6,122
  */
 window.UIVERSE_MANIFEST = {
   "total": 6122,
-  "updatedAt": "2026-12-25T03:58:53.719Z",
+  "updatedAt": "2026-12-26T03:57:29.559Z",
   "sources": [
     "uiverse-io/galaxy",
     "markmead/hyperui"
